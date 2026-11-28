@@ -112,3 +112,50 @@ class TestCorsPolicy < Minitest::Test
     refute allowed?("null")
   end
 end
+
+# The checks above use a copy of the regex. These run the server's own helpers,
+# taken from the info.plist that ships, so they cannot drift from it.
+require 'json'
+require_relative "workflow_dir"
+
+class TestForeignRequestRefusal < Minitest::Test
+  Response = Struct.new(:headers, :status, :content_type, :body) do
+    def [](key) headers[key] end
+    def []=(key, value) headers[key] = value end
+  end
+
+  plist = JSON.parse(`plutil -convert json -o - "#{File.join(ALFRED_WORKFLOW_DIR, "info.plist")}"`)
+  server = plist["objects"].map { |o| o.dig("config", "script").to_s }.find { |s| s.include?("refuse_foreign") }
+  helpers = server[/^apply_cors = lambda do.*?^end\n\nrefuse_foreign = lambda do.*?^end\n/m]
+  HELPERS = eval(helpers + "\n[apply_cors, refuse_foreign]")
+
+  def check(origin)
+    req = origin ? { "Origin" => origin } : {}
+    res = Response.new({})
+    [HELPERS[0].call(req, res), res]
+  end
+
+  def test_loopback_page_is_allowed_and_may_read_the_response
+    allowed, res = check("http://127.0.0.1:8787")
+    assert allowed
+    assert_equal "http://127.0.0.1:8787", res["Access-Control-Allow-Origin"]
+  end
+
+  def test_request_without_an_origin_is_allowed
+    allowed, = check(nil)
+    assert allowed
+  end
+
+  def test_other_site_is_refused
+    allowed, res = check("https://evil.example")
+    refute allowed
+    assert_nil res["Access-Control-Allow-Origin"]
+  end
+
+  def test_refusal_is_a_403_with_a_reason
+    res = Response.new({})
+    HELPERS[1].call(res)
+    assert_equal 403, res.status
+    assert JSON.parse(res.body)["error"]
+  end
+end

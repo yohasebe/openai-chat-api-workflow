@@ -31,5 +31,5 @@ docs/.nojekyll
 docs/github.css
 docs/index.html
 docs/*.png
-docs/img/*.{png,gif}
-icons/*.{png,svg}
+docs/img/*.{png,svg,jpg}
+icons/*.png

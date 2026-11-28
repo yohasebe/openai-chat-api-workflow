@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 244" width="760" height="244" role="img" aria-label="Screen capture: type openai-vision in Alfred, drag over an area, type a question, read the answer in the web UI">
+<style>svg{--bg:#fff;--chrome:#eef0f3;--frame:#cdd2d9;--text:#1d2127;--mu:#6b7280;--fbg:#f6f7f9;--fst:#c7cdd5;--bar:#d8dce2;--focus:#5b8def;--blue:#e7effd;--blueS:#a7c0f0;--pink:#fde9ed;--pinkS:#efb1bf;--green:#e8f5ea;--greenS:#a6d6b0;--yellow:#fff6db;--yellowS:#e8cf86;--cyan:#e3f6fb;--cyanS:#92d3e6;--sys:#3f9f46;--usr:#7d82ea;--asst:#ef7f97;--uCard:#eef1fd;--aCard:#fdf0f3;--code:#f6f7f9;--link:#2f63c8;--tabOnT:#2f63c8;--picBg:#cfe3f3;--sun:#f4c64f;--hill:#8fb9a0;--d1:#f26d5f;--d2:#f4bd4f;--d3:#5fc454}@media (prefers-color-scheme:dark){svg{--bg:#1d1f22;--chrome:#292c30;--frame:#3c4047;--text:#e4e7eb;--mu:#9aa2ad;--fbg:#25282c;--fst:#474d55;--bar:#3a3f46;--focus:#6f9cf2;--blue:#1e2b45;--blueS:#3d5b95;--pink:#3d2329;--pinkS:#7b4452;--green:#1e3224;--greenS:#3d6e47;--yellow:#38311f;--yellowS:#786839;--cyan:#173238;--cyanS:#2f6f7d;--sys:#67c06d;--usr:#9fa3f5;--asst:#f095a9;--uCard:#23263a;--aCard:#35232a;--code:#191b1e;--link:#8fb2f7;--tabOnT:#8fb2f7;--picBg:#2a3a4a;--sun:#c9a43f;--hill:#4d7360}}.win{fill:var(--bg);stroke:var(--frame)}.chrome{fill:var(--chrome)}.rule{stroke:var(--frame)}.addr{fill:var(--bg)}.d1{fill:var(--d1)}.d2{fill:var(--d2)}.d3{fill:var(--d3)}text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}.h1{font-size:19px;font-weight:700}.mu{font-size:11px;fill:var(--mu)}.ph{font-size:13px;fill:var(--mu)}.sys{font-size:13px;font-weight:700;fill:var(--sys)}.usr{font-size:13px;font-weight:700;fill:var(--usr)}.lab{font-size:11.5px;fill:var(--mu)}.bt{font-size:12px}.tt{font-size:12.5px}.tt.on{fill:var(--tabOnT);font-weight:600}.msg{font-size:13px}.who-u{font-size:13px;font-weight:700;fill:var(--usr)}.who-a{font-size:13px;font-weight:700;fill:var(--asst)}.mono{white-space:pre;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}.copy{font-family:ui-monospace,Menlo,monospace;font-size:10.5px;fill:var(--link)}.field{fill:var(--fbg);stroke:var(--fst)}.field.focus{stroke:var(--focus)}.bar{fill:var(--bar)}.plain{fill:var(--bg);stroke:var(--fst)}.blue{fill:var(--blue);stroke:var(--blueS)}.pink{fill:var(--pink);stroke:var(--pinkS)}.green{fill:var(--green);stroke:var(--greenS)}.yellow{fill:var(--yellow);stroke:var(--yellowS)}.cyan{fill:var(--cyan);stroke:var(--cyanS)}.tab{fill:var(--bg);stroke:var(--fst)}.tab.on{fill:var(--blue);stroke:var(--blueS)}.pic{fill:var(--picBg)}.sun{fill:var(--sun)}.hill{fill:var(--hill)}.close{font-size:13px;font-weight:700;fill:var(--asst)}.alf{font-size:14px}.alt{font-size:11px}.tiny{font-size:9.5px;fill:var(--mu)}.sel{fill:var(--blue);stroke:var(--blueS)}.marq{fill:none;stroke:var(--focus);stroke-width:2;stroke-dasharray:6 4}.arrow{fill:none;stroke:var(--mu);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.off{opacity:.45}.rec{stroke:var(--focus);stroke-width:2}.dot{fill:#e5484d}.lvl{fill:var(--mu)}.row{fill:var(--bg);stroke:var(--fst)}.hl{fill:var(--blue)}.ucard{fill:var(--uCard)}.acard{fill:var(--aCard)}.code{fill:var(--code);stroke:var(--fst)}</style>
+<rect class="win" x="20.5" y="30.5" width="160" height="150" rx="10"/>
+<text class="lab" x="100.0" y="204" text-anchor="middle">1. Type openai-vision</text>
+<text class="lab" x="100.0" y="220" text-anchor="middle">in Alfred</text>
+<rect class="win" x="210.5" y="30.5" width="160" height="150" rx="10"/>
+<text class="lab" x="290.0" y="204" text-anchor="middle">2. Drag over part</text>
+<text class="lab" x="290.0" y="220" text-anchor="middle">of the screen</text>
+<rect class="win" x="400.5" y="30.5" width="160" height="150" rx="10"/>
+<text class="lab" x="480.0" y="204" text-anchor="middle">3. Type a question</text>
+<text class="lab" x="480.0" y="220" text-anchor="middle">(optional)</text>
+<rect class="win" x="590.5" y="30.5" width="160" height="150" rx="10"/>
+<text class="lab" x="670.0" y="204" text-anchor="middle">4. Read the answer</text>
+<text class="lab" x="670.0" y="220" text-anchor="middle">in the web UI</text>
+<rect class="field" x="32.5" y="70.5" width="136" height="34" rx="7"/>
+<text class="alf" x="42" y="92">openai-vision</text>
+<rect class="sel" x="32.5" y="110.5" width="136" height="28" rx="6"/>
+<text class="alt" x="42" y="128">OpenAI Screen Capture</text>
+<rect class="bar" x="226" y="50" width="90" height="7" rx="3.5"/>
+<rect class="bar" x="226" y="64" width="120" height="7" rx="3.5"/>
+<rect class="bar" x="226" y="78" width="70" height="7" rx="3.5"/>
+<rect class="pic" x="250" y="102" width="84" height="56" rx="4"/>
+<circle class="sun" cx="312.15999999999997" cy="118.8" r="6.16"/>
+<path class="hill" d="M250 158V142.32L275.2 125.52L293.68 138.96L307.12 131.12L334 146.8V158z"/>
+<rect class="marq" x="243" y="95" width="98" height="70"/>
+<rect class="field" x="412.5" y="70.5" width="136" height="34" rx="7"/>
+<text class="alf" x="422" y="92">What is this?</text>
+<rect class="sel" x="412.5" y="110.5" width="136" height="28" rx="6"/>
+<text class="alt" x="422" y="128">OpenAI File Input</text>
+<rect class="pic" x="604" y="44" width="62" height="42" rx="4"/>
+<circle class="sun" cx="649.88" cy="56.6" r="4.62"/>
+<path class="hill" d="M604 86V74.24L622.6 61.64L636.24 71.72L646.16 65.84L666 77.6V86z"/>
+<rect class="ucard" x="674" y="44" width="62" height="42" rx="5"/>
+<text class="tiny" x="680" y="69">What is this?</text>
+<rect class="acard" x="604" y="96" width="132" height="68" rx="6"/>
+<rect class="bar" x="614" y="112" width="100" height="7" rx="3.5"/>
+<rect class="bar" x="614" y="128" width="112" height="7" rx="3.5"/>
+<rect class="bar" x="614" y="144" width="76" height="7" rx="3.5"/>
+<path class="arrow" d="M186 105h18m-6 -5l6 5l-6 5"/>
+<path class="arrow" d="M376 105h18m-6 -5l6 5l-6 5"/>
+<path class="arrow" d="M566 105h18m-6 -5l6 5l-6 5"/>
+</svg>

@@ -1,5 +1,15 @@
 # Change Log
 
+- 6.1.0:
+  - **New chat model `gpt-6.1-terra`** ($1 / $5 per 1M tokens), between `gpt-6-luna` and `gpt-6.1-sol`. It accepts reasoning effort `none` through `max` and defaults to `none`
+  - **New chat models `gpt-6.2-astra` and `gpt-6.2-sol`** ($8 / $40 and $2 / $10 per 1M tokens), the newest Astra and Sol models. They accept reasoning effort `low` through `max` and use `low` when `none` is selected. The earlier Astra and Sol models remain available
+  - **New image models `gpt-image-2.6-flare` and `gpt-image-2.6-sunburst`**, with `xhigh` and `max` quality. They are billed at the same token rates as the 2.5 models but use about three to four times as many output tokens at `low` and `medium` quality. The default stays `gpt-image-2.5-flare`
+  - **Removed `gpt-image-2`**, which OpenAI is shutting down on 2027-02-10. A saved setting naming it falls back to the default, `gpt-image-2.5-flare`; OpenAI suggests `gpt-image-2.6-flare` or `gpt-image-2.6-sunburst` in its place
+  - **Text-to-speech now uses `gpt-audio-1.5`**, because OpenAI is shutting down `tts-1`, `tts-1-hd` and `gpt-4o-mini-tts` on 2027-01-06. A setting that names one of them uses `gpt-audio-1.5` instead. Reading aloud costs about $0.08 per minute of speech, about five times as much as `gpt-4o-mini-tts`. Speech that departs from the text, such as a reply instead of a reading or words added before or after it, is not played, and a message says why. The voices `verse`, `marin` and `cedar` are new. The Speed setting now changes the playback speed
+  - **The web UI keeps text at a readable width**: in a wide browser window the conversation stays in a centered column instead of stretching across the screen. A narrower window looks the same as before
+  - **The web UI opens in any default browser**, such as Firefox or Arc. Before, a default browser other than Chrome, Edge or Brave was ignored and the page opened in Safari
+  - **Fix: Play TTS in the web UI could not be pressed a second time** after a reading ended or failed, pressing Stop TTS while a reading was loading did not stop it from playing, and Automatic text to speech skipped an answer that began the same way as the previous one
+  - **Security: other websites open in your browser can no longer make the web UI's local server read text aloud, store a file or clear the cache.** No action is needed
 - 6.0.0:
   - **The web UI ports are now settings**: Web UI Port and Streaming Port appear in the workflow configuration instead of among the environment variables, so a port you change is kept when you update the workflow. **The streaming port now defaults to 8788** instead of 8080, which development servers often use; when 8080 was taken, responses failed with "WebSocket port 8080 is in use". If you had changed either port in the environment variables, set it again in the configuration
   - **Removed `gpt-5.4-nano` and `gpt-5.3-codex`**, which OpenAI is shutting down on 2027-04-01. A saved setting naming either falls back to the default, `gpt-6-luna`; OpenAI suggests `gpt-6-luna` in place of `gpt-5.4-nano` and `gpt-6-sol` in place of `gpt-5.3-codex`
@@ -90,6 +100,7 @@
   - **Security: filename sanitization**: Filenames with quotes, backslashes, or CR/LF are now safely escaped before the multipart upload to the Files API
   - **Removed base64 encoding**: Eliminated `get_base64()`, `get_mime_type()`, `MIME_TYPES`, and related helper functions from the chat/text query path
   - **Removed `max_dimension` setting**: Image resizing for file understanding is no longer needed (handled server-side by the Files API)
+  - **Removed the Temperature, Top P, Frequency Penalty and Presence Penalty settings**
   - **Responses API for all models**: All current models use the Responses API with `truncation: "auto"` and `store: false`
   - **WebSocket handshake moved before API call** for reliable streaming connections
   - **Export via `/export` endpoint**: Direct JSON download replaces HTML round-trip export

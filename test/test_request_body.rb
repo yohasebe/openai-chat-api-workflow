@@ -22,6 +22,14 @@ module CapturedRequest
 end
 
 class Net::HTTP
+  # No connection is opened either: start would otherwise connect to the API
+  # host before the stubbed request, and fail without a network.
+  def start
+    return yield(self) if block_given?
+
+    self
+  end
+
   def request(req, *_args)
     CapturedRequest.body = JSON.parse(req.body)
     reply = { "status" => "completed", "output" => [

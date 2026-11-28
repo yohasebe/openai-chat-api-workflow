@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 284" width="760" height="284" role="img" aria-label="Selected text: select text, choose OpenAI Query, pick a mode, add a line; the answer opens in the web UI">
+<style>svg{--bg:#fff;--chrome:#eef0f3;--frame:#cdd2d9;--text:#1d2127;--mu:#6b7280;--fbg:#f6f7f9;--fst:#c7cdd5;--bar:#d8dce2;--focus:#5b8def;--blue:#e7effd;--blueS:#a7c0f0;--pink:#fde9ed;--pinkS:#efb1bf;--green:#e8f5ea;--greenS:#a6d6b0;--yellow:#fff6db;--yellowS:#e8cf86;--cyan:#e3f6fb;--cyanS:#92d3e6;--sys:#3f9f46;--usr:#7d82ea;--asst:#ef7f97;--uCard:#eef1fd;--aCard:#fdf0f3;--code:#f6f7f9;--link:#2f63c8;--tabOnT:#2f63c8;--picBg:#cfe3f3;--sun:#f4c64f;--hill:#8fb9a0;--d1:#f26d5f;--d2:#f4bd4f;--d3:#5fc454}@media (prefers-color-scheme:dark){svg{--bg:#1d1f22;--chrome:#292c30;--frame:#3c4047;--text:#e4e7eb;--mu:#9aa2ad;--fbg:#25282c;--fst:#474d55;--bar:#3a3f46;--focus:#6f9cf2;--blue:#1e2b45;--blueS:#3d5b95;--pink:#3d2329;--pinkS:#7b4452;--green:#1e3224;--greenS:#3d6e47;--yellow:#38311f;--yellowS:#786839;--cyan:#173238;--cyanS:#2f6f7d;--sys:#67c06d;--usr:#9fa3f5;--asst:#f095a9;--uCard:#23263a;--aCard:#35232a;--code:#191b1e;--link:#8fb2f7;--tabOnT:#8fb2f7;--picBg:#2a3a4a;--sun:#c9a43f;--hill:#4d7360}}.win{fill:var(--bg);stroke:var(--frame)}.chrome{fill:var(--chrome)}.rule{stroke:var(--frame)}.addr{fill:var(--bg)}.d1{fill:var(--d1)}.d2{fill:var(--d2)}.d3{fill:var(--d3)}text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}.h1{font-size:19px;font-weight:700}.mu{font-size:11px;fill:var(--mu)}.ph{font-size:13px;fill:var(--mu)}.sys{font-size:13px;font-weight:700;fill:var(--sys)}.usr{font-size:13px;font-weight:700;fill:var(--usr)}.lab{font-size:11.5px;fill:var(--mu)}.bt{font-size:12px}.tt{font-size:12.5px}.tt.on{fill:var(--tabOnT);font-weight:600}.msg{font-size:13px}.who-u{font-size:13px;font-weight:700;fill:var(--usr)}.who-a{font-size:13px;font-weight:700;fill:var(--asst)}.mono{white-space:pre;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}.copy{font-family:ui-monospace,Menlo,monospace;font-size:10.5px;fill:var(--link)}.field{fill:var(--fbg);stroke:var(--fst)}.field.focus{stroke:var(--focus)}.bar{fill:var(--bar)}.plain{fill:var(--bg);stroke:var(--fst)}.blue{fill:var(--blue);stroke:var(--blueS)}.pink{fill:var(--pink);stroke:var(--pinkS)}.green{fill:var(--green);stroke:var(--greenS)}.yellow{fill:var(--yellow);stroke:var(--yellowS)}.cyan{fill:var(--cyan);stroke:var(--cyanS)}.tab{fill:var(--bg);stroke:var(--fst)}.tab.on{fill:var(--blue);stroke:var(--blueS)}.pic{fill:var(--picBg)}.sun{fill:var(--sun)}.hill{fill:var(--hill)}.close{font-size:13px;font-weight:700;fill:var(--asst)}.alf{font-size:14px}.alt{font-size:11px}.tiny{font-size:9.5px;fill:var(--mu)}.sel{fill:var(--blue);stroke:var(--blueS)}.marq{fill:none;stroke:var(--focus);stroke-width:2;stroke-dasharray:6 4}.arrow{fill:none;stroke:var(--mu);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.off{opacity:.45}.rec{stroke:var(--focus);stroke-width:2}.dot{fill:#e5484d}.lvl{fill:var(--mu)}.row{fill:var(--bg);stroke:var(--fst)}.hl{fill:var(--blue)}.ucard{fill:var(--uCard)}.acard{fill:var(--aCard)}.code{fill:var(--code);stroke:var(--fst)}</style>
+<rect class="win" x="20.5" y="30.5" width="146" height="190" rx="10"/>
+<text class="lab" x="93.0" y="244" text-anchor="middle">1. Select text and press</text>
+<text class="lab" x="93.0" y="260" text-anchor="middle">the universal action hotkey</text>
+<rect class="win" x="188.5" y="30.5" width="146" height="190" rx="10"/>
+<text class="lab" x="261.0" y="244" text-anchor="middle">2. Choose</text>
+<text class="lab" x="261.0" y="260" text-anchor="middle">OpenAI Query</text>
+<rect class="win" x="356.5" y="30.5" width="160" height="190" rx="10"/>
+<text class="lab" x="436.0" y="244" text-anchor="middle">3. Pick a mode</text>
+<text class="lab" x="436.0" y="260" text-anchor="middle"></text>
+<rect class="win" x="538.5" y="30.5" width="200" height="190" rx="10"/>
+<text class="lab" x="638.0" y="244" text-anchor="middle">4. Add a line; the answer</text>
+<text class="lab" x="638.0" y="260" text-anchor="middle">opens in the web UI</text>
+<rect class="hl" x="32" y="54" width="122" height="116" rx="3"/>
+<text class="alt" x="38" y="72">accolade (noun)</text>
+<text class="alt" x="38" y="90">circumvent (verb)</text>
+<text class="alt" x="38" y="108">dearth (noun)</text>
+<text class="alt" x="38" y="126">jargon (noun)</text>
+<text class="alt" x="38" y="144">ludicrous (adj.)</text>
+<text class="alt" x="38" y="162">mettle (noun)</text>
+<rect class="field" x="198.5" y="54.5" width="126" height="34" rx="7"/>
+<text class="alf" x="208" y="76"></text>
+<rect class="sel" x="198.5" y="94.5" width="126" height="30" rx="6"/>
+<text class="alt" x="208" y="113">OpenAI Query</text>
+<rect class="field" x="366.5" y="42.5" width="140" height="34" rx="7"/>
+<text class="alf" x="376" y="64"></text>
+<rect class="row" x="366.5" y="82.5" width="140" height="30" rx="6"/>
+<text class="alt" x="376" y="101">Direct Query</text>
+<rect class="sel" x="366.5" y="114.5" width="140" height="30" rx="6"/>
+<text class="alt" x="376" y="133">Prepend Text + Query</text>
+<rect class="row" x="366.5" y="146.5" width="140" height="30" rx="6"/>
+<text class="alt" x="376" y="165">Append Text + Query</text>
+<rect class="row" x="366.5" y="178.5" width="140" height="30" rx="6"/>
+<text class="alt" x="376" y="197">Generate Image</text>
+<rect class="field" x="548.5" y="54.5" width="180" height="34" rx="7"/>
+<text class="alt" x="558" y="76">Create example sentences</text>
+<rect class="sel" x="548.5" y="94.5" width="180" height="30" rx="6"/>
+<text class="alt" x="558" y="107">Input a line to be prepended</text>
+<text class="tiny" x="558" y="119">before selected text</text>
+<path class="arrow" d="M168 125h18m-6 -5l6 5l-6 5"/>
+<path class="arrow" d="M336 125h18m-6 -5l6 5l-6 5"/>
+<path class="arrow" d="M518 125h18m-6 -5l6 5l-6 5"/>
+</svg>
