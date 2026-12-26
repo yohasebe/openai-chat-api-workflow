@@ -153,6 +153,74 @@ class TestSpeechSynthesis < Minitest::Test
     end
   end
 
+  # Answers each request with what the block returns for the text asked for.
+  def with_reader
+    original = SpeechSynthesis.method(:post)
+    SpeechSynthesis.define_singleton_method(:post) do |_key, body|
+      response = Net::HTTPOK.new("1.1", "200", "")
+      response.instance_variable_set(:@body, yield(body["messages"].last["content"].delete_prefix("Text to read:\n")).to_json)
+      response.instance_variable_set(:@read, true)
+      response
+    end
+    Dir.mktmpdir { |dir| return SpeechSynthesis.synthesize(apikey: "k", text: @text, path: File.join(dir, "x.mp3")) && File.binread(File.join(dir, "x.mp3")) }
+  ensure
+    SpeechSynthesis.define_singleton_method(:post, original)
+    SpeechSynthesis.singleton_class.send(:private, :post)
+  end
+
+  NUMBERED = (1..30).map { |n| "This is sentence number #{n} of the long text." }.join(" ")
+
+  def test_long_text_is_cut_between_sentences_and_nothing_is_lost
+    ["#{NUMBERED}\n\n---\n\nThe end.", "これは長い文章です。" * 60, "no sentence end " * 60, "a\n" * 400, "\n\n#{NUMBERED}"].each do |text|
+      assert_equal text, SpeechSynthesis.split(text).join
+    end
+    pieces = SpeechSynthesis.split(NUMBERED)
+    assert_operator pieces.length, :>, 1
+    pieces.each { |piece| assert_match(/text\.\s*\z/, piece) }
+    assert_equal [TEXT], SpeechSynthesis.split(TEXT)
+  end
+
+  def test_pieces_are_joined_in_order
+    @text = NUMBERED
+    joined = with_reader do |piece|
+      sleep 0.02 if piece.include?("number 1 ")
+      audio_reply(piece, piece)
+    end
+    assert_equal NUMBERED, joined
+  end
+
+  def test_one_piece_answered_instead_of_read_is_refused
+    @text = (1..200).map { |n| "This is sentence number #{n} of the long text." }.join(" ")
+    pieces = SpeechSynthesis.split(@text)
+    reply = pieces.map { |piece| piece == pieces[5] ? "Sure! Here is a joke about cats." : piece }.join
+    assert SpeechSynthesis.matches?(@text, reply), "too small a part to show in the whole"
+    error = assert_raises(SpeechSynthesis::Error) do
+      with_reader { |piece| audio_reply(piece == pieces[5] ? "Sure! Here is a joke about cats." : piece) }
+    end
+    assert_includes error.message, "did not match"
+  end
+
+  def test_a_failed_piece_stops_the_rest
+    @text = (1..200).map { |n| "This is sentence number #{n} of the long text." }.join(" ")
+    asked = Queue.new
+    assert_raises(SpeechSynthesis::Error) do
+      with_reader do |piece|
+        asked << piece
+        raise SpeechSynthesis::Error, "Could not reach OpenAI."
+      end
+    end
+    assert_operator asked.size, :<=, SpeechSynthesis::MAX_PARALLEL
+  end
+
+  # MPEG-2 Layer III, 64 kbit/s at 24 kHz: 192 bytes a frame.
+  def test_joined_speech_has_no_length_of_a_single_piece
+    frame = ->(content) { "\xFF\xF3\x84\xC4".b + content.b.ljust(188, "\0") }
+    tag = "ID3\x04\0\0\0\0\0\x0A".b + "x" * 10
+    assert_equal frame["sound"], SpeechSynthesis.mp3_frames(tag + frame["....Info"] + frame["sound"])
+    assert_equal frame["sound"], SpeechSynthesis.mp3_frames(frame["sound"])
+    assert_equal "not mp3", SpeechSynthesis.mp3_frames("not mp3")
+  end
+
   def test_network_failure_becomes_a_plain_message
     original = Net::HTTP.method(:start)
     Net::HTTP.define_singleton_method(:start) { |*_args, **_opts| raise SocketError, "getaddrinfo failed" }

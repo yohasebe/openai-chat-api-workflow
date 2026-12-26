@@ -1,5 +1,21 @@
 # Change Log
 
+- 6.2.0:
+  - **New chat model `gpt-6.3-astra`** ($8 / $40 per 1M tokens), the newest Astra model. It accepts reasoning effort `low` through `max` and uses `low` when `none` is selected
+  - **Web search in chats** (new setting, and a switch above the message box): answers can use current information and link to their sources. It adds input tokens to every message and a fee per search. The default is off
+  - **Create images in chats** (new setting, and a switch above the message box): the model can make an image and change it over several messages, using the workflow's image settings. Each image is billed. The default is off
+  - **Follow-up questions about attached files**: a file stays part of the conversation, and is sent again with each question within the Memory span
+  - **The web UI keeps the whole conversation on the page** while an answer is written, with a simpler layout and clearer names for the buttons. One press of Tab moves from the message box to `Send`
+  - **Faster**: answers start sooner, most of all when the API key is kept in 1Password; the web UI opens as soon as its server is ready; and long texts are read aloud after a fraction of the earlier wait
+  - **Removed the Max tokens setting** and the `http_server_wait` environment variable
+  - **Changed: the external triggers `openai-whisper` and `openai-whisper-query` can no longer be run through an `alfred://` address.** They still work from AppleScript and from Alfred
+  - **Fix: text containing `%`, `+` or `\"` sent from Alfred's search box** was changed or caused an error
+  - **Fix: only the longest line of an image prompt was used** when an image was requested from Alfred
+  - **Fix: Edit message and a failed or cancelled question lost the attached file**
+  - **Fix: `openai-restart-server` could also close the browser** that had the web UI open
+  - **Fix: an answer could be added to another chat** when a chat was imported or started while it was being written
+  - Fix: an image whose file name contains a quotation mark could not be edited
+  - **Security: improved the handling of text sent from Alfred, imported chats and requests to the local server.** Update to this version, and import only chats you trust
 - 6.1.0:
   - **New chat model `gpt-6.1-terra`** ($1 / $5 per 1M tokens), between `gpt-6-luna` and `gpt-6.1-sol`. It accepts reasoning effort `none` through `max` and defaults to `none`
   - **New chat models `gpt-6.2-astra` and `gpt-6.2-sol`** ($8 / $40 and $2 / $10 per 1M tokens), the newest Astra and Sol models. They accept reasoning effort `low` through `max` and use `low` when `none` is selected. The earlier Astra and Sol models remain available

@@ -25,6 +25,7 @@ lint/check_tracked_paths.rb
 lint/tracked_paths.allow
 test/test_*.rb
 test/workflow_dir.rb
+test/replace_method.rb
 
 # --- Documentation and the images README.md shows ---------------------------
 docs/.nojekyll

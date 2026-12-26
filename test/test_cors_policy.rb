@@ -1,44 +1,34 @@
 # frozen_string_literal: true
 
+require 'json'
 require 'minitest/autorun'
 
-# Test the CORS origin whitelist regex used by the WEBrick server embedded in
-# info.plist. The regex must allow requests only from loopback origins to
-# prevent cross-origin access to the local Web UI endpoints from unrelated
-# websites the user may have open in another browser tab.
+require_relative "workflow_dir"
+require File.join(ALFRED_WORKFLOW_DIR, "web_server")
+
+# Which pages may use the local server and the streaming port: only those the
+# server itself serves, and neither another site nor another local server.
 
 class TestCorsPolicy < Minitest::Test
-  # Same regex as the apply_cors lambda in info.plist
-  ORIGIN_RE = %r{\Ahttps?://(localhost|127\.0\.0\.1)(:\d+)?\z}
-
-  def allowed?(origin)
-    origin.to_s.match?(ORIGIN_RE)
+  def allowed?(origin, port = 8787)
+    WebServer.own_page?(origin, port)
   end
 
   # --- Allowed origins ---
 
-  def test_allows_http_localhost
-    assert allowed?("http://localhost")
-  end
-
-  def test_allows_https_localhost
-    assert allowed?("https://localhost")
-  end
-
-  def test_allows_localhost_with_port
+  def test_allows_its_own_pages
     assert allowed?("http://localhost:8787")
-    assert allowed?("http://localhost:8080")
-    assert allowed?("http://localhost:1")
-    assert allowed?("http://localhost:65535")
-  end
-
-  def test_allows_127_0_0_1
-    assert allowed?("http://127.0.0.1")
     assert allowed?("http://127.0.0.1:8787")
-    assert allowed?("https://127.0.0.1:8080")
+    assert allowed?("http://127.0.0.1", 80)
   end
 
   # --- Denied origins ---
+
+  def test_rejects_other_local_servers
+    refute allowed?("http://localhost:8080")
+    refute allowed?("http://127.0.0.1")
+    refute allowed?("https://localhost:8787")
+  end
 
   def test_rejects_empty_string
     refute allowed?("")
@@ -55,16 +45,16 @@ class TestCorsPolicy < Minitest::Test
 
   def test_rejects_subdomain_trick
     # Must not be fooled by domains that end with "localhost"
-    refute allowed?("http://localhost.evil.com")
-    refute allowed?("http://evil.localhost")
+    refute allowed?("http://localhost.evil.com:8787")
+    refute allowed?("http://evil.localhost:8787")
   end
 
   def test_rejects_loopback_lookalikes
     # Only exact 127.0.0.1 is allowed; 127.0.0.2 and other private IPs are not
-    refute allowed?("http://127.0.0.2")
-    refute allowed?("http://10.0.0.1")
-    refute allowed?("http://192.168.1.1")
-    refute allowed?("http://0.0.0.0")
+    refute allowed?("http://127.0.0.2:8787")
+    refute allowed?("http://10.0.0.1:8787")
+    refute allowed?("http://192.168.1.1:8787")
+    refute allowed?("http://0.0.0.0:8787")
   end
 
   def test_rejects_ipv6_loopback
@@ -92,14 +82,13 @@ class TestCorsPolicy < Minitest::Test
   end
 
   def test_rejects_uppercase_scheme
-    # The regex is case-sensitive by design; browsers send lowercase schemes
-    refute allowed?("HTTP://localhost")
+    refute allowed?("HTTP://localhost:8787")
   end
 
   def test_rejects_trailing_characters
-    refute allowed?("http://localhost\n")
-    refute allowed?("http://localhost ")
-    refute allowed?("http://localhost\t")
+    refute allowed?("http://localhost:8787\n")
+    refute allowed?("http://localhost:8787 ")
+    refute allowed?("http://localhost:8787\t")
   end
 
   def test_rejects_port_with_non_digit
@@ -113,11 +102,7 @@ class TestCorsPolicy < Minitest::Test
   end
 end
 
-# The checks above use a copy of the regex. These run the server's own helpers,
-# taken from the info.plist that ships, so they cannot drift from it.
-require 'json'
-require_relative "workflow_dir"
-
+# The server's own helpers, taken from the info.plist that ships.
 class TestForeignRequestRefusal < Minitest::Test
   Response = Struct.new(:headers, :status, :content_type, :body) do
     def [](key) headers[key] end
@@ -127,7 +112,7 @@ class TestForeignRequestRefusal < Minitest::Test
   plist = JSON.parse(`plutil -convert json -o - "#{File.join(ALFRED_WORKFLOW_DIR, "info.plist")}"`)
   server = plist["objects"].map { |o| o.dig("config", "script").to_s }.find { |s| s.include?("refuse_foreign") }
   helpers = server[/^apply_cors = lambda do.*?^end\n\nrefuse_foreign = lambda do.*?^end\n/m]
-  HELPERS = eval(helpers + "\n[apply_cors, refuse_foreign]")
+  HELPERS = eval("http_port = 8787\n" + helpers + "\n[apply_cors, refuse_foreign]")
 
   def check(origin)
     req = origin ? { "Origin" => origin } : {}
@@ -157,5 +142,28 @@ class TestForeignRequestRefusal < Minitest::Test
     HELPERS[1].call(res)
     assert_equal 403, res.status
     assert JSON.parse(res.body)["error"]
+  end
+end
+
+# The local server answers only requests addressed to this Mac, so a site that
+# points its own name at 127.0.0.1 gets nothing.
+class TestForeignHostRefusal < Minitest::Test
+  plist = JSON.parse(`plutil -convert json -o - "#{File.join(ALFRED_WORKFLOW_DIR, "info.plist")}"`)
+  script = plist["objects"].map { |o| o.dig("config", "script").to_s }.find { |s| s.include?("refuse_foreign") }
+  GUARD = script[/^server\.define_singleton_method\(:service\) do.*?^end\n/m]
+
+  Response = Struct.new(:status, :content_type, :body)
+
+  def status_for(host)
+    server = Class.new { def service(_req, res) res.status = 200 end }.new
+    eval(GUARD)
+    res = Response.new
+    server.service({ "Host" => host }, res)
+    res.status
+  end
+
+  def test_only_loopback_names_are_served
+    assert_equal [200, 200, 200], ["127.0.0.1:8787", "localhost:8787", "LOCALHOST"].map { |host| status_for(host) }
+    assert_equal [403, 403, 403, 403], ["example.com:8787", "127.0.0.1.example.com", "", nil].map { |host| status_for(host) }
   end
 end

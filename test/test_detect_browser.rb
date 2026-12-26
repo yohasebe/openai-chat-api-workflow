@@ -50,4 +50,49 @@ class TestDetectBrowser < Minitest::Test
     refute output.empty?
     assert_equal detect_default_browser, output
   end
+
+  LS_PLIST = File.expand_path("~/Library/Preferences/com.apple.LaunchServices/com.apple.launchservices.secure.plist")
+
+  # Runs the detection with the cache folder set and resolve_default_browser
+  # replaced, and reports what it returned and whether it resolved.
+  def detect_with_cache(dir)
+    resolved = false
+    original = method(:resolve_default_browser)
+    define_singleton_method(:resolve_default_browser) { |_path| resolved = true; "Resolved Browser" }
+    old = ENV["alfred_workflow_cache"]
+    ENV["alfred_workflow_cache"] = dir
+    [detect_default_browser, resolved]
+  ensure
+    ENV["alfred_workflow_cache"] = old
+    define_singleton_method(:resolve_default_browser, original)
+  end
+
+  def test_saved_name_is_used_while_settings_are_unchanged
+    skip "no LaunchServices settings" unless File.exist?(LS_PLIST)
+    Dir.mktmpdir do |dir|
+      saved = File.join(dir, "default_browser.txt")
+      File.write(saved, "Saved Browser")
+      File.utime(Time.now, File.mtime(LS_PLIST) + 60, saved)
+      assert_equal ["Saved Browser", false], detect_with_cache(dir)
+    end
+  end
+
+  def test_name_is_resolved_and_saved_when_settings_are_newer
+    skip "no LaunchServices settings" unless File.exist?(LS_PLIST)
+    Dir.mktmpdir do |dir|
+      saved = File.join(dir, "default_browser.txt")
+      File.write(saved, "Old Browser")
+      File.utime(Time.now, File.mtime(LS_PLIST) - 60, saved)
+      assert_equal ["Resolved Browser", true], detect_with_cache(dir)
+      assert_equal "Resolved Browser", File.read(saved)
+    end
+  end
+
+  def test_unreadable_saved_name_is_resolved_again
+    skip "no LaunchServices settings" unless File.exist?(LS_PLIST)
+    Dir.mktmpdir do |dir|
+      Dir.mkdir(File.join(dir, "default_browser.txt")) # reading it fails
+      assert_equal ["Resolved Browser", true], detect_with_cache(dir)
+    end
+  end
 end

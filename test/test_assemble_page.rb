@@ -90,6 +90,12 @@ class TestAssemblePage < Minitest::Test
     assert_includes html, "```ruby"
   end
 
+  def test_backslash_sequences_in_content_are_kept
+    body = 'gsub(/(\w+)/, "\1") and "\&" and \\0 and \\\\'
+    html = assemble_page(body_content: body)
+    assert_includes html, body
+  end
+
   def test_h_escapes_html_entities
     assert_equal "&amp;", h("&")
     assert_equal "&lt;script&gt;", h("<script>")

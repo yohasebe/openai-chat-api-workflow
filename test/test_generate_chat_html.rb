@@ -44,7 +44,6 @@ class TestBuildChatHtml < Minitest::Test
     json_path = write_json({ "model" => "gpt-5.4", "messages" => [] })
     result = build_chat_html(json_path)
     assert_kind_of Hash, result
-    assert_includes result[:html], "history_json"
     refute_includes result[:html], "message user"
     refute_includes result[:html], "message assistant"
   end
@@ -60,7 +59,6 @@ class TestBuildChatHtml < Minitest::Test
     result = build_chat_html(json_path)
     # System messages should not appear as visible message divs
     refute_includes result[:html], "message system"
-    # The text may still appear inside history_json (raw JSON export), but not in message divs
     refute_includes result[:html], '<div class="message system">'
   end
 
@@ -121,9 +119,39 @@ class TestBuildChatHtml < Minitest::Test
         }
       ]
     })
+    File.write(File.join(@tmpdir, "photo.jpg"), "jpg")
     result = build_chat_html(json_path)
     assert_includes result[:html], "message image"
     assert_includes result[:html], "/images/photo.jpg"
+  end
+
+  def test_missing_image_gets_a_note_instead_of_a_picture
+    json_path = write_json({
+      "messages" => [
+        {
+          "role" => "user",
+          "content" => [{ "type" => "text", "text" => "Look" }],
+          "image_id" => "elsewhere.jpg"
+        }
+      ]
+    })
+    result = build_chat_html(json_path)
+    refute_includes result[:html], "<img"
+    assert_includes result[:html], "not available on this Mac"
+  end
+
+  def test_image_outside_the_cache_is_not_served
+    json_path = write_json({
+      "messages" => [
+        {
+          "role" => "user",
+          "content" => [{ "type" => "text", "text" => "Look" }],
+          "image_id" => "../data.json.jpg"
+        }
+      ]
+    })
+    result = build_chat_html(json_path)
+    refute_includes result[:html], "<img"
   end
 
   def test_image_preview_for_png
@@ -136,6 +164,7 @@ class TestBuildChatHtml < Minitest::Test
         }
       ]
     })
+    File.write(File.join(@tmpdir, "SCREEN.PNG"), "png")
     result = build_chat_html(json_path)
     assert_includes result[:html], "message image"
   end
@@ -192,21 +221,6 @@ class TestBuildChatHtml < Minitest::Test
     assert_includes result[:html], "Second answer"
   end
 
-  # --- JSON export ---
-
-  def test_history_json_embedded
-    json_path = write_json({
-      "model" => "gpt-5.4",
-      "messages" => [{ "role" => "assistant", "content" => "hi" }]
-    })
-    result = build_chat_html(json_path)
-    assert_includes result[:html], "history_json"
-    assert_includes result[:html], "display:none"
-    assert_kind_of String, result[:json_content]
-    parsed = JSON.parse(result[:json_content])
-    assert_equal "gpt-5.4", parsed["model"]
-  end
-
   # --- HTML escaping ---
 
   def test_html_escaping_in_user_content
@@ -243,5 +257,55 @@ class TestBuildChatHtml < Minitest::Test
     })
     result = build_chat_html(json_path)
     refute_includes result[:html], "<script>alert"
+  end
+
+  # --- chat page body ---
+
+  def two_turns
+    write_json({
+      "messages" => [
+        { "role" => "system", "content" => "sys" },
+        { "role" => "user", "content" => "first question" },
+        { "role" => "assistant", "content" => "first answer" },
+        { "role" => "user", "content" => "second question" },
+        { "role" => "assistant", "content" => "second answer" }
+      ]
+    })
+  end
+
+  def latest_turn
+    "<div class='message user'><pre>second question</pre></div>\n<div class='message assistant'><div class='markdown-raw'>second answer</div></div>"
+  end
+
+  def test_page_body_shows_every_turn_in_order
+    body = chat_page_body(latest_turn, two_turns)
+    assert_operator body.index("first question"), :<, body.index("first answer")
+    assert_operator body.index("first answer"), :<, body.index("second question")
+    assert_equal 1, body.scan("second answer").size
+  end
+
+  def test_failed_turn_shows_only_its_error_box_below_the_conversation
+    error = format_error_html(title: "API error", message: "Rate limit")
+    failed = "#{error}<div class='message user'><pre>failed question</pre></div>"
+    body = chat_page_body(failed, two_turns)
+    assert_operator body.index("second answer"), :<, body.index(error)
+    refute_includes body, "failed question"
+  end
+
+  def test_page_body_without_saved_messages_uses_the_results
+    empty = File.join(@tmpdir, "empty.json")
+    File.write(empty, "")
+    assert_equal latest_turn, chat_page_body(latest_turn, empty)
+    none = write_json({ "messages" => [{ "role" => "system", "content" => "sys" }] })
+    assert_equal latest_turn, chat_page_body(latest_turn, none)
+  end
+
+  def test_error_boxes_are_found_in_script_output
+    first = format_error_html(title: "API error", message: "a", debug_info: "trace")
+    second = format_error_html(title: "Incomplete response", status: 400, request_id: "req_1")
+    output = "#{first}<div class='message user'><pre>q</pre></div>\n#{second}"
+    assert_equal [first, second], error_boxes(output)
+    assert_empty error_boxes("<div class='message assistant'>answer</div>")
+    assert_empty error_boxes(nil)
   end
 end

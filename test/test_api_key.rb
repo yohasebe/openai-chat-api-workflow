@@ -5,6 +5,7 @@ require 'tmpdir'
 require 'fileutils'
 
 require_relative "workflow_dir"
+require_relative "replace_method"
 require File.join(ALFRED_WORKFLOW_DIR, "api_key")
 
 # Every value here is synthetic. The 1Password CLI is replaced by a small
@@ -39,14 +40,8 @@ class TestApiKey < Minitest::Test
     ENV["PATH"] = "#{@dir}:/usr/bin:/bin"
   end
 
-  # Replaces ApiKey.run for one block. Written out rather than using
-  # minitest/mock, which newer minitest no longer ships.
-  def with_run(fake)
-    original = ApiKey.method(:run)
-    ApiKey.define_singleton_method(:run) { |argv| fake.call(argv) }
-    yield
-  ensure
-    ApiKey.define_singleton_method(:run, original)
+  def with_run(fake, &block)
+    replace_method(ApiKey, :run, fake, &block)
   end
   
   def error_for(setting)

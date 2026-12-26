@@ -4,7 +4,7 @@
 
 🎩 An [Alfred 5](https://www.alfredapp.com/) workflow that brings OpenAI's models to your Mac: ask questions from Alfred or from any app, continue the conversation in a web UI that runs on your Mac, and work with files, images and your voice.
 
-📦 Download [**OpenAI Chat API Workflow**](https://github.com/yohasebe/openai-chat-api-workflow/raw/main/openai-chat-api.alfredworkflow) (version `6.1.0`)
+📦 Download [**OpenAI Chat API Workflow**](https://github.com/yohasebe/openai-chat-api-workflow/raw/main/openai-chat-api.alfredworkflow) (version `6.2.0`)
 
 📝 See the [Change Log](./CHANGELOG.md) for what changed in each version.
 
@@ -79,13 +79,14 @@ Open the web UI with the keyword `openai-webui` or the Open webui hotkey. It run
 
 <img src="./docs/img/web-ui.svg" width="700" alt="The web UI start screen">
 
-- `Text Query / Chat` and `Image Generation / Editing` switch between the two modes of the start screen
-- `Send Message` (or ⌘/Ctrl+Enter in the prompt box) sends the prompt; `Cancel` stops waiting for a response, though OpenAI may still complete and bill the request
-- `Clear` empties the prompt box; `Start New Chat` discards the conversation; `Edit Message` on your last message lets you rewrite it and send it again
-- `Import File` attaches a file; `Voice Input` records a prompt; `Play TTS` / `Stop TTS` read text aloud and stop
-- `Set Voice` and `Set Auto Speech` change text-to-speech settings; `Open Config` opens the workflow settings
-- `Export Data` and `Import Data` on the chat screen, and `Import Chat` on the start screen, save a conversation to a JSON file and load it again. The file holds the messages and the conversation's settings, such as the model; attached files and generated images are not included. Importing replaces the current chat
-- `Clear Cache` removes cached files (see [Privacy and Data](#privacy-and-data))
+- `Chat` and `Image`, above the message box on the start screen, switch between its two modes
+- In `Chat`, turn on `Web search` to let the model search the web and link to its sources, or `Create images` to let it draw or edit images in a reply. You can change either switch above the message box before each message. Both are off by default (see [Settings](#settings) for costs)
+- `Send` (or ⌘/Ctrl+Enter in the message box) sends the message; in `Image` mode the same button reads `Generate image`, or `Edit image` with an attached image, and the shortcut does the same. `Cancel` stops waiting for a response, though OpenAI may still complete and bill the request
+- `Clear` empties the message box; `New chat`, at the top of the chat screen, discards the conversation; `Edit message` on your last message lets you rewrite it and send it again
+- `Attach file` adds a file to the next message; `Voice input` records a message; `Read draft aloud` on the start screen and `Read reply aloud` on the chat screen read text aloud, and `Stop reading` stops it
+- `Choose voice` and `Automatic reading` change text-to-speech settings; `Workflow settings` opens the workflow settings
+- `Export chat` and `Import chat` on the chat screen, and `Import chat` on the start screen, save a conversation to a JSON file and load it again. The file holds the messages and the conversation's settings, such as the model; files attached in the web UI and generated images are not included, but content inside a chat you imported is kept as it was. Importing replaces the current chat
+- `Clear cache`, below the settings on the start screen and at the top right of the chat screen, removes cached files (see [Privacy and Data](#privacy-and-data))
 
 <a id="choosing-a-model"></a>
 **Choosing a model**
@@ -115,7 +116,9 @@ Safari is used if the default browser cannot be detected. If the web UI does not
 
 ## Files and Screen Captures
 
-Attach a file with `Import File` in the web UI and ask about it.
+Attach a file with `Attach file` in the web UI and ask about it.
+
+You can ask follow-up questions without attaching the file again while the message it came with is within the `Memory span`. The workflow sends the file again with each of those questions, so its contents count toward input token costs each time. One request can carry up to 50 MB of files in all, including images made in the chat: the newest go first, and one that no longer fits is left out.
 
 <img src="./docs/img/web-ui-file.svg" width="700" alt="A PDF attached in the web UI with a question about it">
 
@@ -125,7 +128,7 @@ Attach a file with `Import File` in the web UI and ask about it.
 - **Presentations**: PowerPoint (.ppt, .pptx)
 - **Text and code**: .txt, .md, .json, .html, .xml, .py, .rb, .js, .ts, .java, .c, .cpp, .go, .rs, .swift, .sql, and many more
 
-Files can be up to 50MB. In Finder, you can also send a file with the `OpenAI File Input` universal action.
+Files can be up to 50 MB. In Finder, you can also send a file with the `OpenAI File Input` universal action.
 
 To ask about something on your screen, type `openai-vision` (or use the Screen capture for image understanding hotkey) and drag over the area. You can then type a question in Alfred, or leave it empty, and the answer opens in the web UI (in Large Type if Stream output is off).
 
@@ -135,7 +138,7 @@ To ask about something on your screen, type `openai-vision` (or use the Screen c
 
 **Generating**
 
-Choose `Image Generation / Editing` on the start screen, or use the Generate Image mode from Alfred or selected text. The image settings (model, size, quality, content moderation and background) are below the mode tabs.
+Choose `Image` on the start screen, describe the image and press `Generate image`, or use the Generate Image mode from Alfred or selected text. The image settings (model, size, quality, content moderation and background) are below the message box.
 
 <img src="./docs/img/web-ui-image.svg" width="700" alt="The web UI in image mode">
 
@@ -147,9 +150,9 @@ The image models differ in speed and in how precisely they follow edits; the def
 
 **Refining**
 
-Below a generated image, describe what to change and press `Refine Image` (or ⌘/Ctrl+Enter). The latest image is used as the starting point each time, and every step stays on the page.
+Below a generated image, describe what to change under `Changes` and press `Refine image` (or ⌘/Ctrl+Enter). The latest image is used as the starting point each time, and every step stays on the page.
 
-<img src="./docs/img/web-ui-image-result.svg" width="700" alt="A generated image with the Refine Image box">
+<img src="./docs/img/web-ui-image-result.svg" width="700" alt="A generated image with the Changes box and the Refine image button">
 
 The example above, refined with "Make it evening with warm lamp light, and add an orange cat sleeping curled up on the armchair. Keep everything else the same.":
 
@@ -157,15 +160,15 @@ The example above, refined with "Make it evening with warm lamp light, and add a
 
 **Editing your own image**
 
-Attach an image with `Import File` on the start screen and describe the change. In `Text Query / Chat` mode, press `Edit Image` (`Send Message` asks about the image instead); in `Image Generation / Editing` mode, press `Send Message`. You can also start from Finder with the `OpenAI Image Edit` universal action, or from a screen capture with the keyword `openai-capture-edit` or the Screen capture for image editing hotkey.
+Attach an image with `Attach file` on the start screen and describe the change. In `Chat` mode, press `Edit image` (`Send` asks about the image instead, or can also edit it when `Create images` is on); in `Image` mode, the main button becomes `Edit image`. You can also start from Finder with the `OpenAI Image Edit` universal action, or from a screen capture with the keyword `openai-capture-edit` or the Screen capture for image editing hotkey.
 
-<img src="./docs/img/web-ui-image-edit.svg" width="700" alt="An attached image with the Edit Image button">
+<img src="./docs/img/web-ui-image-edit.svg" width="700" alt="An attached image with the Edit image button">
 
 ## Voice
 
 **Speaking a prompt**
 
-Press `Voice Input` in the web UI, speak, and press `Stop`. The recording is transcribed into the prompt box, where you can check it before sending. A `Save Recording` button appears for about 10 seconds if you want to keep the audio. Voice input clears an attached file, so attach files after recording.
+Press `Voice input` in the web UI and speak. Recording stops after five seconds of silence, or when you press `Stop recording`. The recording is transcribed into the message box, where you can check it before sending. A `Save recording` button appears for about 10 seconds if you want to keep the audio. Voice input clears an attached file, so attach files after recording.
 
 <img src="./docs/img/web-ui-voice.svg" width="700" alt="The web UI while recording voice input">
 
@@ -173,13 +176,13 @@ There is also a recorder that runs in Terminal, started with the keyword `openai
 
 **Transcribing an audio file**
 
-Select an `mp3`, `mp4`, `m4a`, `wav`, `flac`, `webm` or `ogg` file (up to 25MB) in Finder and choose the `OpenAI Speech-to-Text` universal action. The transcript is plain text.
+Select an `mp3`, `mp4`, `m4a`, `wav`, `flac`, `webm` or `ogg` file (up to 25 MB) in Finder and choose the `OpenAI Speech-to-Text` universal action. The transcript is plain text.
 
 With the `Audio to English` setting, transcripts of recordings and audio files are also translated into English, which adds a request to a text model. A transcript over 16,000 bytes (about 5,000 Japanese characters) is not translated. If translation fails, the audio is kept and the message says where the transcript was saved, if it could be.
 
 **Having text read aloud**
 
-- Press `Play TTS` in the web UI, or turn on `Set Auto Speech` to read every answer
+- Press `Read reply aloud` on the chat screen (or `Read draft aloud` on the start screen), and `Stop reading` to stop; `Automatic reading` reads every new reply
 - Select text in any app, press the universal action hotkey, and choose `OpenAI Text-to-Speech`
 - Type `openai-tts`, a space, and the text
 
@@ -187,12 +190,12 @@ With the `Audio to English` setting, transcripts of recordings and audio files a
 
 ## Settings
 
-Open the settings with `Open Config` in the web UI or the keyword `openai-config`. Settings marked (web UI) can also be changed on the web UI's start screen for the conversation you start there. Names below are as they appear in the settings.
+Open the settings with `Workflow settings` in the web UI or the keyword `openai-config`. Settings marked (web UI) can also be changed on the web UI's start screen for the conversation you start there. Names below are as they appear in the settings.
 
 <a id="api-key"></a>
 **API Key**
 
-- **OpenAI API key**: your key, or a reference to where it is kept. Alfred stores this setting in the workflow's folder, which is synced if you sync your Alfred preferences. A reference keeps the key itself out of that folder:
+- **OpenAI API key**: your key, or a reference to where it is kept. Alfred stores this setting in the workflow's folder, which is synced if you sync your Alfred preferences. A reference keeps the key itself out of that folder. The key is read again for every request, which takes about a second with 1Password and no noticeable time with the keychain:
   - `op://Vault/Item/field` reads the key from 1Password with the [1Password CLI](https://developer.1password.com/docs/cli/). The CLI is separate from the 1Password app: install it with `brew install --cask 1password-cli` on every Mac that runs the workflow, and turn on Settings › Developer › Integrate with 1Password CLI in the app. To check a reference without showing the key: `op read "op://Vault/Item/field" >/dev/null && echo OK`
   - `keychain:` followed by a name reads the key from a generic password in your keychain whose service is that name. For example, with `keychain:openai-api`, add it with `security add-generic-password -s openai-api -a openai -w` (you are prompted for the key) on each Mac that runs the workflow, and check it with `security find-generic-password -s openai-api -w >/dev/null && echo OK`
 
@@ -203,8 +206,10 @@ Open the settings with `Open Config` in the web UI or the keyword `openai-config
 
 - **Model** and **Reasoning effort** (web UI): see [Choosing a model](#choosing-a-model)
 - **Memory span** (web UI): how many recent messages are sent as context, counting the new one. More messages use more tokens. The start screen's value applies to the first request; replies on the chat screen use this setting. (default: `20`, range `2`–`100`)
-- **System content**: instructions sent with every query
+- **System content**: instructions sent with every query; the start screen's `System prompt` sets them for one conversation
 - **Add emoji to response** (web UI): asks the model to add fitting emoji (default: enabled)
+- **Web search** (web UI): lets the model search the web. Turning it on adds about 4,400 input tokens to every message, even when the model does not search. Each search also carries a fee (default: disabled)
+- **Create images in chat** (web UI): lets the model create or edit images using the workflow's image settings. You pay for each image it generates. Needs Stream output (default: disabled)
 - **Max characters**: the longest prompt accepted (default: `100000`)
 - **Timeout (sec)**: how long to wait for a reply when Stream output is off (default: `240`). Raise it for a high reasoning effort with streaming off. Streaming does not use it: a streamed reply may take up to 12 minutes.
 
@@ -215,7 +220,7 @@ Open the settings with `Open Config` in the web UI or the keyword `openai-config
 **Voice**
 
 - **Text-to-speech model**, **Text-to-speech voice**, **Text-to-speech speed** (0.25 to 4.0) and **TTS instructions** (how the text is spoken, such as the tone)
-- **Automatic text to speech**: read every answer aloud (default: disabled)
+- **Automatic text to speech**: read every answer aloud; `Automatic reading` in the web UI changes it (default: disabled)
 - **Transcription Model**
 - **Audio to English**: translate transcripts into English (default: disabled)
 - **Processes after recording**: what the Terminal recorder does when it stops
@@ -234,8 +239,8 @@ Open the settings with `Open Config` in the web UI or the keyword `openai-config
 ## Privacy and Data
 
 - The web UI's server listens on this Mac only. Requests go from the workflow to OpenAI (or to the Base URL you set); OpenAI does not use data sent through its API for training by default.
-- Files attached to a question are uploaded with OpenAI's Files API, and the workflow asks OpenAI to delete each one after the response. An image sent for editing goes to the image edit request itself and is not stored in your Files storage. If that request fails, for example when the network drops, the file may remain in your OpenAI storage.
-- Uploaded files, audio, generated images and pages are cached in the workflow's cache folder. Files older than 7 days are removed when the server starts, and `Clear Cache` removes them on demand. The current conversation and the images it shows are kept. Generated images are kept only until you start a new image session, which `Start New Chat` and reopening the web UI both do, so use the Save folder setting or download the ones you want.
+- With each message, the workflow uploads attachments within the memory span to OpenAI's Files API and asks OpenAI to delete them after the reply. If deletion fails, a file may remain in your OpenAI storage. The local copies stay in the cache while the conversation is current. An image sent with `Edit image` goes directly to the image edit request and is not stored in your Files storage.
+- Uploaded files, audio, generated images and pages are cached in the workflow's cache folder. Files older than 7 days are removed when the server starts, and `Clear cache` removes them on demand. The current conversation and its files and images are kept. Images made in `Image` mode are kept only until you start a new image session, which `New chat` and reopening the web UI both do, so use the Save folder setting or download the ones you want.
 - Type `openai-usage` to open OpenAI's [usage page](https://platform.openai.com/usage).
 
 ## Troubleshooting
@@ -243,8 +248,8 @@ Open the settings with `Open Config` in the web UI or the keyword `openai-config
 - **A port is in use**: choose another free port above 1023 for Web UI port or Streaming port in the settings.
 - **The web UI does not load**: restart its server with `openai-restart-server`, or switch the Loopback address setting.
 - **No error notifications appear**: allow notifications for Alfred in `System Settings` → `Notifications`.
-- **Logs**: `workflow.log` in the workflow's cache folder, rotated at about 1MB (up to 5 files).
-- **The server stops after a while**: it stops 2 hours after a web UI page was last opened or reloaded; working in a page that is already open does not count. Change this with the `http_keep_alive` environment variable (seconds), found under `[x]` at the top right of the workflow settings. `http_server_wait` sets how long to wait after starting the server before the page opens (default: `2.5`).
+- **Logs**: `workflow.log` in the workflow's cache folder, rotated at about 1 MB (up to 5 files).
+- **The server stops after a while**: it stops 2 hours after a web UI page was last opened or reloaded; working in a page that is already open does not count. Change this with the `http_keep_alive` environment variable (seconds), found under `[x]` at the top right of the workflow settings.
 
 ## Author
 

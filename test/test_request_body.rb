@@ -11,6 +11,7 @@ require_relative "workflow_dir"
 REQUEST_TEST_CACHE = Dir.mktmpdir
 ENV["alfred_workflow_cache"] = REQUEST_TEST_CACHE
 require File.join(ALFRED_WORKFLOW_DIR, "openai_chat_streaming")
+require File.join(ALFRED_WORKFLOW_DIR, "generate_history_html")
 
 # The request body is read from what the real code sends, not rebuilt here. An
 # earlier version of this test copied the construction logic, so it kept
@@ -62,7 +63,7 @@ class TestRequestBody < Minitest::Test
 
   def send_query(model:, effort: :omit, mode: "general", history: nil)
     File.write(DATA_PATH, history.to_json) if history
-    args = { mode: mode, text: "hello", apikey: "test-key", model: model, max_tokens: 4000, speak: false,
+    args = { mode: mode, text: "hello", apikey: "test-key", model: model, speak: false,
              max_characters: 10_000, timeout_sec: 30, api_base: "https://api.openai.com/v1", debug: false,
              memory_span: 20, silent: true, data_path: DATA_PATH }
     args[:reasoning_effort] = effort unless effort == :omit
@@ -110,8 +111,28 @@ class TestRequestBody < Minitest::Test
     assert_equal "SYSTEM", body["instructions"]
   end
 
-  def test_max_output_tokens_is_not_sent_to_reasoning_models
-    refute send_query(model: "gpt-6-luna", effort: "none").key?("max_output_tokens")
+  def test_new_and_imported_chats_omit_token_limits
+    history = { "max_tokens" => 4000, "messages" => [
+      { "role" => "system", "content" => "SYSTEM" }
+    ] }
+    [nil, history].each do |saved|
+      body = send_query(model: ModelConfig::DEFAULT_CHAT_MODEL, mode: saved ? "chat" : "text", history: saved)
+      refute body.key?("max_tokens")
+      refute body.key?("max_output_tokens")
+      assert_equal "SYSTEM", body["instructions"] if saved
+      updated = JSON.parse(File.read(DATA_PATH))
+      refute updated.key?("max_tokens")
+      assert_equal "OK", updated["messages"].last["content"]
+    end
+  end
+
+  def test_history_hides_the_old_limit_without_changing_the_file
+    original = JSON.generate("max_tokens" => 4000, "model" => ModelConfig::DEFAULT_CHAT_MODEL, "messages" => [])
+    File.write(DATA_PATH, original)
+    settings = build_history_html(DATA_PATH)[:html][/<div id='params'>(.*?)<\/div>/m, 1]
+    assert_includes settings, ModelConfig::DEFAULT_CHAT_MODEL
+    refute_includes settings, "max_tokens"
+    assert_equal original, File.read(DATA_PATH)
   end
 
   def test_truncation_and_store

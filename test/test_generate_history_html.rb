@@ -81,6 +81,7 @@ class TestBuildHistoryHtml < Minitest::Test
       ]
     })
 
+    File.write(File.join(@tmpdir, "photo.jpg"), "jpg")
     result = build_history_html(json_path)
     assert_includes result[:html], "message image"
     assert_includes result[:html], "/images/photo.jpg"
@@ -114,16 +115,15 @@ class TestBuildHistoryHtml < Minitest::Test
     refute_includes result[:html], "<li>messages:"
   end
 
-  def test_json_content_embedded
+  def test_chat_json_is_not_embedded
     json_path = write_json({
       "model" => "gpt-5.4",
       "messages" => [{ "role" => "assistant", "content" => "hi" }]
     })
 
     result = build_history_html(json_path)
-    assert_includes result[:html], "history_json"
-    assert_kind_of String, result[:json_content]
-    JSON.parse(result[:json_content])
+    refute_includes result[:html], "history_json"
+    assert_equal [:html], result.keys
   end
 
   def test_html_escaping_in_user_content
