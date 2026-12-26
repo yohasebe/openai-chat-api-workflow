@@ -1,5 +1,8 @@
 # Change Log
 
+- 6.2.1:
+  - **Fix: questions, image prompts and settings in Japanese or other non-English text could not be sent** when Alfred ran without a language setting. This began in 6.2.0; update to this version
+  - Fix: the web UI could give its controls back while a request was still running if its server returned an error
 - 6.2.0:
   - **New chat model `gpt-6.3-astra`** ($8 / $40 per 1M tokens), the newest Astra model. It accepts reasoning effort `low` through `max` and uses `low` when `none` is selected
   - **Web search in chats** (new setting, and a switch above the message box): answers can use current information and link to their sources. It adds input tokens to every message and a fee per search. The default is off
