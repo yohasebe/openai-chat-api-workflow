@@ -4,7 +4,7 @@
 
 🎩 An [Alfred](https://www.alfredapp.com/) workflow for using OpenAI's models. Ask a question in Alfred, or send text selected in another app, and continue the conversation in your browser. It also works with files, images and speech.
 
-Download [**OpenAI Chat API Workflow**](https://github.com/yohasebe/openai-chat-api-workflow/raw/main/openai-chat-api.alfredworkflow) (version `6.2.1`) · [Change log](./CHANGELOG.md)
+Download [**OpenAI Chat API Workflow**](https://github.com/yohasebe/openai-chat-api-workflow/raw/main/openai-chat-api.alfredworkflow) (version `6.3.0`) · [Change log](./CHANGELOG.md)
 
 <img src="./docs/img/OpenAI-Alfred-Workflow.png" width="600" alt="Alfred showing the workflow's actions" />
 

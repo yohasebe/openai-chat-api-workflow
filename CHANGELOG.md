@@ -1,5 +1,9 @@
 # Change Log
 
+- 6.3.0:
+  - **Answers are formatted while they are written**: headings, lists, tables and code appear in their final form as the text arrives, and the page no longer jumps at the end. Links and `Copy code` can be used once their part of the answer is finished
+  - The web UI no longer scrolls back down while you read an earlier part of an answer that is being written
+  - Fix: a lost connection could be reported twice while waiting for an answer from Alfred
 - 6.2.1:
   - **Fix: questions, image prompts and settings in Japanese or other non-English text could not be sent** when Alfred ran without a language setting. This began in 6.2.0; update to this version
   - Fix: the web UI could give its controls back while a request was still running if its server returned an error
