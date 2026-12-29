@@ -4,7 +4,7 @@
 
 🎩 An [Alfred](https://www.alfredapp.com/) workflow for using OpenAI's models. Ask a question in Alfred, or send text selected in another app, and continue the conversation in your browser. It also works with files, images and speech.
 
-Download [**OpenAI Chat API Workflow**](https://github.com/yohasebe/openai-chat-api-workflow/raw/main/openai-chat-api.alfredworkflow) (version `6.4.0`) · [Change log](./CHANGELOG.md)
+Download [**OpenAI Chat API Workflow**](https://github.com/yohasebe/openai-chat-api-workflow/raw/main/openai-chat-api.alfredworkflow) (version `6.5.0`) · [Change log](./CHANGELOG.md)
 
 <img src="./docs/img/OpenAI-Alfred-Workflow.png" width="600" alt="Alfred showing the workflow's actions" />
 
@@ -39,22 +39,24 @@ Then pick a mode:
 
 <img src="./docs/img/flow-selected-text.svg" width="700" alt="Selected text sent with OpenAI Query and Prepend Text + Query">
 
-Each question from Alfred starts a new chat. To continue a chat, reply in the browser.
+Each question from Alfred starts a new chat, and so does each image prompt when `Stream output` is on. To continue a chat, reply in the browser.
 
 ## The Web UI
 
-The web UI runs on your Mac and opens in your browser. Type `openai-webui` or use the Open webui hotkey to start a new chat. **This clears the current chat and image history**, so export the chat and save any images you want to keep first.
+The web UI runs on your Mac and opens in your browser. Type `openai-webui` or use the Open webui hotkey to start a new chat. **This clears the current chat**, so export it and save any images you want to keep first.
 
 <img src="./docs/img/web-ui.svg" width="700" alt="The web UI start screen">
 
 Choose `Chat` for a conversation or `Image` to make an image. In a chat, two switches above the message box can be changed before each message. Press the ⓘ beside an option to read what it does (in recent browsers).
 
 - `Web search` lets the model search the web and link to its sources. It is on by default
-- `Create images` lets it draw or edit images in its replies
+- `Create images` lets it draw or edit images in its replies. It is off by default; if you ask for a picture, the reply should tell you to turn it on
 
 Both cost extra (see [Settings](#settings)). Press `Send` or ⌘/Ctrl+Enter to send. `Cancel` stops waiting for a reply, but OpenAI may still finish it and charge for it.
 
 <img src="./docs/img/web-ui-chat.svg" width="700" alt="The web UI showing a conversation">
+
+If you ask for a diagram or a chart in SVG, the reply shows it as a picture, with its source folded below. Click the picture to enlarge it.
 
 - `Edit message` puts your last question back in the message box, and removes it and its answer from the chat.
 - `New chat` discards the conversation and starts over.
@@ -95,25 +97,30 @@ Choose `Image` on the start screen, describe the image and press `Generate image
 
 Higher quality costs more and can take over a minute. OpenAI may ask you to [verify your organization](https://help.openai.com/en/articles/10910291-api-organization-verification) before you can use its image models.
 
-**Changing it**
+The image opens in a chat. If you start from Alfred, `Stream output` must be on in the settings for this.
 
-Under the latest image, describe the change in `Changes` and press `Refine image`. If you start from Alfred, `Stream output` must be on in the settings for the image to open in the browser.
+**Asking about it or changing it**
 
-<img src="./docs/img/web-ui-image-result.svg" width="700" alt="A generated image with the Changes box and the Refine image button">
+Write in the message box below the image, then press one of two buttons:
+
+- `Send` asks the model about the image. With `Create images` on, the model can also change the image or draw a new one
+- `Edit image` changes the latest image in the chat, using your words as they are
+
+<img src="./docs/img/web-ui-image-result.svg" width="700" alt="A generated image in a chat, with the Edit image and Send buttons">
 
 The second picture below was made from the first with this request: "Make it evening with warm lamp light, and add an orange cat sleeping curled up on the armchair. Keep everything else the same."
 
 <img src="./docs/img/example-generate.jpg" width="345" alt="A watercolor of a reading nook by a rainy window"> <img src="./docs/img/example-refine.jpg" width="345" alt="The same reading nook in the evening with a cat on the armchair">
 
-**In a chat**
+**During a conversation**
 
-With `Create images` on, ask for an image in a message, then ask for changes in the next one.
+With `Create images` on, ask for an image in a message, then ask for changes in the next one. The model takes the conversation into account.
 
 <img src="./docs/img/web-ui-chat-image.svg" width="700" alt="A chat with Create images on: a picture, and a message asking for a change">
 
 **Editing your own image**
 
-Attach an image, describe the change and press `Edit image`. In a chat, `Send` asks about the image instead, and can also edit it if `Create images` is on.
+Attach an image, describe the change and press `Edit image`. The attached image is used instead of the latest one in the chat.
 
 <img src="./docs/img/web-ui-image-edit.svg" width="700" alt="An image attached in a chat, with the Edit image and Send buttons">
 
@@ -204,13 +211,13 @@ security add-generic-password -s openai-api -a openai -w
 - The web UI can be reached only from your Mac. Requests go straight from your Mac to OpenAI, or to the Base URL you set. By default, OpenAI does not train its models on data sent through the API.
 - Files you ask about are uploaded to OpenAI, and the workflow asks for them to be deleted after each reply. If a deletion fails, the file may stay in your OpenAI storage.
 - Questions, answers, image prompts and transcripts are copied to the clipboard, so a clipboard history may keep them too.
-- Files, audio, images and pages are cached on your Mac. Starting a new chat clears the history, but the files may remain. When the server starts, it removes most files that are more than seven days old. Files used in the current chat or image history are kept, and so is speech you have played within those seven days.
+- Files, audio, images and pages are cached on your Mac. Starting a new chat clears the history, but the files may remain. When the server starts, it removes most files that are more than seven days old. Files used in the current chat are kept, and so is speech you have played within those seven days.
 - To see what you have used, type `openai-usage`.
 
 ## Troubleshooting
 
 - **A port is in use**: choose another port above 1023 for `Web UI port` or `Streaming port`.
-- **The web UI does not load**: type `openai-restart-server`. This also clears the current chat and image history. If it does not help, switch the `Loopback address`.
+- **The web UI does not load**: type `openai-restart-server`. This also clears the current chat. If it does not help, switch the `Loopback address`.
 - **No error notifications appear**: allow notifications for Alfred in `System Settings` → `Notifications`.
 - **The server stops after a while**: it stops two hours after the last question or page load, even if a tab is open. To change this, set `http_keep_alive` (in seconds) among the workflow's environment variables, under `[x]` in Alfred.
 - **Finding the log**: see `workflow.log` in the workflow's cache folder.

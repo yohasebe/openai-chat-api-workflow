@@ -140,6 +140,33 @@ class TestChatTools < Minitest::Test
     refute request.key?("tools")
   end
 
+  # --- what the model is told about the page ---
+
+  def test_a_request_for_a_picture_is_met_with_the_switch_when_it_is_off
+    stream
+    assert_includes request["instructions"], "turn on \"Create images\" and send"
+    refute_includes request["instructions"], "Edit image"
+    stream(create_images: true)
+    refute_includes request["instructions"], "turn on"
+  end
+
+  def test_edit_image_is_named_when_the_chat_has_an_image
+    stream(upload_image: source("photo.png", PNG))
+    assert_includes request["instructions"], "Edit image"
+  end
+
+  def test_large_type_has_no_switch_to_name
+    ask
+    refute_includes request["instructions"], "Create images"
+  end
+
+  def test_the_chat_keeps_the_system_prompt_as_written
+    @api.reply = [{ "type" => "response.completed", "response" => answer("OK") }]
+    stream(system_content: "Be brief.", emoji: true)
+    assert_match(/\ABe brief\.\n\nAdd emojis.*turn on "Create images"/m, request["instructions"])
+    assert_equal({ "role" => "system", "content" => "Be brief." }, saved["messages"].first)
+  end
+
   # --- files in later turns ---
 
   def test_a_file_is_sent_again_with_the_next_question
@@ -256,7 +283,7 @@ class TestChatTools < Minitest::Test
     File.write(File.join(TOOLS_TEST_CACHE, "#{SecureRandom.uuid}.txt"), "from an earlier chat")
     kept = [saved["messages"][1]["attachment"]["id"], saved["messages"].last["images"].first]
     auto_cleanup(max_age_days: 0)
-    assert_equal (kept + ["data.json"]).sort, Dir.children(TOOLS_TEST_CACHE).reject { |name| name.start_with?("workflow.log") }.sort
+    assert_equal (kept + ["data.json"]).sort, Dir.children(TOOLS_TEST_CACHE).reject { |name| name.start_with?("workflow.log") || name.end_with?(".lock") }.sort
   end
 
   # --- streaming ---
@@ -405,7 +432,7 @@ class TestChatTools < Minitest::Test
     @api.upload_delay = 0.5
     path = source("notes.txt", "x")
     main = Thread.current
-    Thread.new { sleep 0.2; main.raise(SignalException, "TERM") }
+    Thread.new { wait_for_upload; main.raise(SignalException, "TERM") }
     assert_raises(SignalException) { ask(upload_image: path) }
     assert_equal 1, @api.deleted.size
     assert_empty @api.live_files
@@ -516,11 +543,12 @@ class TestChatTools < Minitest::Test
     path = source("notes.txt", "x")
     main = Thread.current
     @api.upload_delay = 0.2
+    uploaded = method(:wait_for_upload)
     original = Thread.method(:new)
     Thread.define_singleton_method(:new) do |*args, &block|
       thread = original.call(*args, &block)
-      if caller.any? { |line| line.include?("in_parallel") } && main
-        sleep 0.05
+      if main && Thread.current == main && caller.any? { |line| line.include?("in_parallel") }
+        uploaded.call
         stopped, main = main, nil
         stopped.raise(SignalException, "TERM")
       end
@@ -570,6 +598,11 @@ class TestChatTools < Minitest::Test
 
   def source(name, content)
     File.join(@source_dir, name).tap { |path| File.binwrite(path, content) }
+  end
+
+  def wait_for_upload
+    2000.times { @api.live_files.empty? ? sleep(0.005) : return }
+    raise "nothing was uploaded"
   end
 
   def request

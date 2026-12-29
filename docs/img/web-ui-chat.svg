@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 798" width="760" height="798" role="img" aria-label="A conversation, with Edit message, Read reply aloud and a reply box">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 804" width="760" height="804" role="img" aria-label="A conversation, with Edit message, Read reply aloud and a reply box">
 <title>A conversation, with Edit message, Read reply aloud and a reply box</title>
-<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:#22252a}.win{fill:#eceff3;stroke:#d9dee4}.panel{fill:#fff;stroke:#d9dee4}.chrome{fill:#e1e5ea}.rule{stroke:#d9dee4}.addr{fill:#eceff3}.d1{fill:#f26d5f}.d2{fill:#f4bd4f}.d3{fill:#5fc454}.h1{font-size:14px;font-weight:600}.label{font-size:14px;font-weight:600}.mu{font-size:11px;fill:#5c646e}.ph{font-size:13px;fill:#5c646e}.bt{font-size:12.5px;font-weight:500;fill:#5c646e}.mt{font-size:13px;font-weight:600;fill:#fff}.main{fill:#3f5f86}.link{font-size:12.5px;fill:#5c646e;text-decoration:underline}.open{font-size:12px;fill:#3f5f86;text-decoration:underline}.segment{fill:#e3e7ed}.on{fill:#fff}.tt{font-size:12.5px;font-weight:500;fill:#5c646e}.sel-t{font-weight:600;fill:#3f5f86}.glyph,.info{fill:none;stroke:#5c646e;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}.info{stroke-width:1}.play{fill:#5c646e}.tool{font-size:12px}.soft{fill:#5c646e}.off{opacity:.5}.check{fill:#3f5f86;stroke:#3f5f86}.tick{fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.field{fill:#fff;stroke:#828d99}.empty{fill:#f7f8fa}.key{fill:none;stroke:#d9dee4}.bar{fill:#ccd2da}.caret{fill:#5c646e}.who{font-size:12px;font-weight:600;fill:#5c646e}.msg{font-size:13px;fill:#464d56}.ans{font-size:14px}.close{font-size:14px;fill:#5c646e}.acard{fill:#fff;stroke:#c6cdd6}.ucard{fill:none;stroke:#c6cdd6}.code{fill:#f6f7f9;stroke:#d9dee4}.mono{white-space:pre;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}.copy{font-size:11px;fill:#5c646e}.lab{font-size:12px;fill:#5c646e}.alf{font-size:14px}.alt{font-size:11px}.tiny{font-size:9.5px;fill:#5c646e}.sel{fill:#e2e8f1;stroke:#3f5f86}.row{fill:#fff;stroke:#d9dee4}.hl{fill:#e2e8f1}.marq{fill:none;stroke:#3f5f86;stroke-width:2;stroke-dasharray:6 4}.arrow{fill:none;stroke:#5c646e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.pic{fill:#cfdbe8}.sun{fill:#e3c878}.hill{fill:#9db3a8}@media (prefers-color-scheme:dark){text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:#eef0f3}.win{fill:#141619;stroke:#40464e}.panel{fill:#1b1e22;stroke:#40464e}.chrome{fill:#24282d}.rule{stroke:#40464e}.addr{fill:#141619}.d1{fill:#f26d5f}.d2{fill:#f4bd4f}.d3{fill:#5fc454}.h1{font-size:14px;font-weight:600}.label{font-size:14px;font-weight:600}.mu{font-size:11px;fill:#b2bac4}.ph{font-size:13px;fill:#b2bac4}.bt{font-size:12.5px;font-weight:500;fill:#b2bac4}.mt{font-size:13px;font-weight:600;fill:#16202c}.main{fill:#a3bcdb}.link{font-size:12.5px;fill:#b2bac4;text-decoration:underline}.open{font-size:12px;fill:#a3bcdb;text-decoration:underline}.segment{fill:#2a2e34}.on{fill:#4a515c}.tt{font-size:12.5px;font-weight:500;fill:#b2bac4}.sel-t{font-weight:600;fill:#eef0f3}.glyph,.info{fill:none;stroke:#b2bac4;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}.info{stroke-width:1}.play{fill:#b2bac4}.tool{font-size:12px}.soft{fill:#b2bac4}.off{opacity:.5}.check{fill:#a3bcdb;stroke:#a3bcdb}.tick{fill:none;stroke:#16202c;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.field{fill:#25282d;stroke:#798492}.empty{fill:#202328}.key{fill:none;stroke:#40464e}.bar{fill:#565d67}.caret{fill:#b2bac4}.who{font-size:12px;font-weight:600;fill:#b2bac4}.msg{font-size:13px;fill:#ccd2d9}.ans{font-size:14px}.close{font-size:14px;fill:#b2bac4}.acard{fill:#282c32;stroke:#4a515a}.ucard{fill:none;stroke:#4a515a}.code{fill:#1d2024;stroke:#40464e}.mono{white-space:pre;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}.copy{font-size:11px;fill:#b2bac4}.lab{font-size:12px;fill:#b2bac4}.alf{font-size:14px}.alt{font-size:11px}.tiny{font-size:9.5px;fill:#b2bac4}.sel{fill:#2a3340;stroke:#a3bcdb}.row{fill:#1b1e22;stroke:#40464e}.hl{fill:#2a3340}.marq{fill:none;stroke:#a3bcdb;stroke-width:2;stroke-dasharray:6 4}.arrow{fill:none;stroke:#b2bac4;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.pic{fill:#2b3a49}.sun{fill:#bfa050}.hill{fill:#4d6a5f}}</style>
-<rect class="win" x="20.5" y="20.5" width="719" height="757" rx="10"/>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:#22252a}.win{fill:#eceff3;stroke:#d9dee4}.panel{fill:#fff;stroke:#d9dee4}.chrome{fill:#e1e5ea}.rule{stroke:#d9dee4}.addr{fill:#eceff3}.d1{fill:#f26d5f}.d2{fill:#f4bd4f}.d3{fill:#5fc454}.h1{font-size:14px;font-weight:600}.label{font-size:14px;font-weight:600}.mu{font-size:11px;fill:#5c646e}.ph{font-size:13px;fill:#5c646e}.bt{font-size:12.5px;font-weight:500;fill:#5c646e}.mt{font-size:13px;font-weight:600;fill:#fff}.main{fill:#3f5f86}.link{font-size:12.5px;fill:#5c646e}.mark{fill:#5c646e}.open{font-size:12px;fill:#3f5f86;text-decoration:underline}.segment{fill:#e3e7ed}.on{fill:#fff}.tt{font-size:12.5px;font-weight:500;fill:#5c646e}.sel-t{font-weight:600;fill:#3f5f86}.glyph,.info{fill:none;stroke:#5c646e;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}.info{stroke-width:1}.play{fill:#5c646e}.tool{font-size:12px}.soft{fill:#5c646e}.off{opacity:.5}.check{fill:#3f5f86;stroke:#3f5f86}.tick{fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.field{fill:#fff;stroke:#828d99}.empty{fill:#f7f8fa}.key{fill:none;stroke:#d9dee4}.bar{fill:#ccd2da}.caret{fill:#5c646e}.who{font-size:12px;font-weight:600;fill:#5c646e}.msg{font-size:13px;fill:#464d56}.ans{font-size:14px}.close{font-size:14px;fill:#5c646e}.acard{fill:#fff;stroke:#c6cdd6}.ucard{fill:none;stroke:#c6cdd6}.code{fill:#f6f7f9;stroke:#d9dee4}.mono{white-space:pre;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}.copy{font-size:11px;fill:#5c646e}.lab{font-size:12px;fill:#5c646e}.alf{font-size:14px}.alt{font-size:11px}.tiny{font-size:9.5px;fill:#5c646e}.sel{fill:#e2e8f1;stroke:#3f5f86}.row{fill:#fff;stroke:#d9dee4}.hl{fill:#e2e8f1}.marq{fill:none;stroke:#3f5f86;stroke-width:2;stroke-dasharray:6 4}.arrow{fill:none;stroke:#5c646e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.pic{fill:#cfdbe8}.sun{fill:#e3c878}.hill{fill:#9db3a8}@media (prefers-color-scheme:dark){text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:#eef0f3}.win{fill:#141619;stroke:#40464e}.panel{fill:#1b1e22;stroke:#40464e}.chrome{fill:#24282d}.rule{stroke:#40464e}.addr{fill:#141619}.d1{fill:#f26d5f}.d2{fill:#f4bd4f}.d3{fill:#5fc454}.h1{font-size:14px;font-weight:600}.label{font-size:14px;font-weight:600}.mu{font-size:11px;fill:#b2bac4}.ph{font-size:13px;fill:#b2bac4}.bt{font-size:12.5px;font-weight:500;fill:#b2bac4}.mt{font-size:13px;font-weight:600;fill:#16202c}.main{fill:#a3bcdb}.link{font-size:12.5px;fill:#b2bac4}.mark{fill:#b2bac4}.open{font-size:12px;fill:#a3bcdb;text-decoration:underline}.segment{fill:#2a2e34}.on{fill:#4a515c}.tt{font-size:12.5px;font-weight:500;fill:#b2bac4}.sel-t{font-weight:600;fill:#eef0f3}.glyph,.info{fill:none;stroke:#b2bac4;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}.info{stroke-width:1}.play{fill:#b2bac4}.tool{font-size:12px}.soft{fill:#b2bac4}.off{opacity:.5}.check{fill:#a3bcdb;stroke:#a3bcdb}.tick{fill:none;stroke:#16202c;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.field{fill:#25282d;stroke:#798492}.empty{fill:#202328}.key{fill:none;stroke:#40464e}.bar{fill:#565d67}.caret{fill:#b2bac4}.who{font-size:12px;font-weight:600;fill:#b2bac4}.msg{font-size:13px;fill:#ccd2d9}.ans{font-size:14px}.close{font-size:14px;fill:#b2bac4}.acard{fill:#282c32;stroke:#4a515a}.ucard{fill:none;stroke:#4a515a}.code{fill:#1d2024;stroke:#40464e}.mono{white-space:pre;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}.copy{font-size:11px;fill:#b2bac4}.lab{font-size:12px;fill:#b2bac4}.alf{font-size:14px}.alt{font-size:11px}.tiny{font-size:9.5px;fill:#b2bac4}.sel{fill:#2a3340;stroke:#a3bcdb}.row{fill:#1b1e22;stroke:#40464e}.hl{fill:#2a3340}.marq{fill:none;stroke:#a3bcdb;stroke-width:2;stroke-dasharray:6 4}.arrow{fill:none;stroke:#b2bac4;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.pic{fill:#2b3a49}.sun{fill:#bfa050}.hill{fill:#4d6a5f}}</style>
+<rect class="win" x="20.5" y="20.5" width="719" height="763" rx="10"/>
 <path class="chrome" d="M21 30.5a10 10 0 0 1 10-10h698a10 10 0 0 1 10 10V54H21z"/>
 <line class="rule" x1="21" y1="54.5" x2="739" y2="54.5"/>
 <circle class="d1" cx="40" cy="37" r="5.5"/>
@@ -21,49 +21,49 @@
 <rect class="ucard" x="56.5" y="138.5" width="647" height="66" rx="6"/>
 <text class="who" x="72" y="162">You</text>
 <text class="msg" x="72" y="184">How do I reverse a string in Ruby?</text>
-<rect class="acard" x="56.5" y="211.5" width="647" height="118" rx="6"/>
-<text class="who" x="72" y="235">Assistant</text>
-<text class="ans" x="72" y="257">Use String#reverse:</text>
-<rect class="code" x="72.5" y="269.5" width="615" height="46" rx="5"/>
-<text class="mono" x="83" y="288">"hello".reverse  # =&gt; "olleh"</text>
-<text class="copy" x="677" y="307" text-anchor="end">Copy code</text>
-<rect class="ucard" x="56.5" y="345.5" width="647" height="92" rx="6"/>
-<text class="who" x="72" y="369">You</text>
-<text class="msg" x="72" y="391">And in Python?</text>
-<path class="glyph" transform="translate(72 410)" d="M2 8l7-7 2 2-7 7-3 1zM7 3l2 2"/>
-<text class="bt" x="90" y="421">Edit message</text>
-<rect class="acard" x="56.5" y="444.5" width="647" height="146" rx="6"/>
-<text class="who" x="72" y="468">Assistant</text>
-<text class="ans" x="72" y="490">Slice with a step of -1:</text>
-<rect class="code" x="72.5" y="502.5" width="615" height="46" rx="5"/>
-<text class="mono" x="83" y="521">"hello"[::-1]  # 'olleh'</text>
-<text class="copy" x="677" y="540" text-anchor="end">Copy code</text>
-<path class="glyph play" transform="translate(72 562)" d="M3.5 3l5.5 3-5.5 3z"/>
-<text class="bt" x="90" y="573">Read reply aloud</text>
-<text class="label" x="56" y="624">Message</text>
-<rect class="key" x="126.5" y="611.5" width="20" height="17" rx="4"/>
-<text class="mu" x="136" y="623" text-anchor="middle">⌘</text>
-<rect class="key" x="150.5" y="611.5" width="36" height="17" rx="4"/>
-<text class="mu" x="168" y="623" text-anchor="middle">Enter</text>
-<text class="mu" x="193" y="624">to send</text>
-<circle class="info" cx="697.5" cy="620" r="6"/>
-<path class="info" d="M697.5 619.5v3.2M697.5 617v.2"/>
-<rect class="field" x="584.5" y="614.5" width="12" height="12" rx="3"/>
-<text class="tool" x="602" y="624.5">Create images</text>
-<circle class="info" cx="563.5" cy="620" r="6"/>
-<path class="info" d="M563.5 619.5v3.2M563.5 617v.2"/>
-<rect class="check" x="465.5" y="614.5" width="12" height="12" rx="3"/>
-<path class="tick" d="M468.2 620.5l2.3 2.3 4-4.6"/>
-<text class="tool" x="483" y="624.5">Web search</text>
-<rect class="field empty" x="56.5" y="635.5" width="647" height="66" rx="6"/>
-<text class="ph" x="69" y="659">Write a reply…</text>
-<path class="glyph" transform="translate(56 716)" d="M4 7l4-4a1.4 1.4 0 0 1 2 2L5 10a2.5 2.5 0 0 1-3.5-3.5L7 1"/>
-<text class="bt" x="74" y="727">Attach file</text>
-<path class="glyph" transform="translate(153 716)" d="M4 3a2 2 0 0 1 4 0v2a2 2 0 0 1-4 0zM2 5a4 4 0 0 0 8 0M6 9v2M4 11h4"/>
-<text class="bt" x="171" y="727">Voice input</text>
-<text class="bt" x="596" y="727">Clear</text>
-<rect class="main" x="645.5" y="708.5" width="59" height="28" rx="6"/>
-<text class="mt" x="674.5" y="727" text-anchor="middle">Send</text>
-<text class="bt" x="56" y="761">Choose voice</text>
-<text class="bt" x="154" y="761">Automatic reading</text>
+<rect class="acard" x="56.5" y="217.5" width="647" height="118" rx="6"/>
+<text class="who" x="72" y="241">Assistant</text>
+<text class="ans" x="72" y="263">Use String#reverse:</text>
+<rect class="code" x="72.5" y="275.5" width="615" height="46" rx="5"/>
+<text class="mono" x="83" y="294">"hello".reverse  # =&gt; "olleh"</text>
+<text class="copy" x="677" y="313" text-anchor="end">Copy code</text>
+<rect class="ucard" x="56.5" y="348.5" width="647" height="92" rx="6"/>
+<text class="who" x="72" y="372">You</text>
+<text class="msg" x="72" y="394">And in Python?</text>
+<path class="glyph" transform="translate(72 413)" d="M2 8l7-7 2 2-7 7-3 1zM7 3l2 2"/>
+<text class="bt" x="90" y="424">Edit message</text>
+<rect class="acard" x="56.5" y="453.5" width="647" height="146" rx="6"/>
+<text class="who" x="72" y="477">Assistant</text>
+<text class="ans" x="72" y="499">Slice with a step of -1:</text>
+<rect class="code" x="72.5" y="511.5" width="615" height="46" rx="5"/>
+<text class="mono" x="83" y="530">"hello"[::-1]  # 'olleh'</text>
+<text class="copy" x="677" y="549" text-anchor="end">Copy code</text>
+<path class="glyph play" transform="translate(72 571)" d="M3.5 3l5.5 3-5.5 3z"/>
+<text class="bt" x="90" y="582">Read reply aloud</text>
+<text class="label" x="56" y="630">Message</text>
+<rect class="key" x="126.5" y="617.5" width="20" height="17" rx="4"/>
+<text class="mu" x="136" y="629" text-anchor="middle">⌘</text>
+<rect class="key" x="150.5" y="617.5" width="36" height="17" rx="4"/>
+<text class="mu" x="168" y="629" text-anchor="middle">Enter</text>
+<text class="mu" x="193" y="630">to send</text>
+<circle class="info" cx="697.5" cy="626" r="6"/>
+<path class="info" d="M697.5 625.5v3.2M697.5 623v.2"/>
+<rect class="field" x="584.5" y="620.5" width="12" height="12" rx="3"/>
+<text class="tool" x="602" y="630.5">Create images</text>
+<circle class="info" cx="563.5" cy="626" r="6"/>
+<path class="info" d="M563.5 625.5v3.2M563.5 623v.2"/>
+<rect class="check" x="465.5" y="620.5" width="12" height="12" rx="3"/>
+<path class="tick" d="M468.2 626.5l2.3 2.3 4-4.6"/>
+<text class="tool" x="483" y="630.5">Web search</text>
+<rect class="field empty" x="56.5" y="641.5" width="647" height="66" rx="6"/>
+<text class="ph" x="69" y="665">Write a reply…</text>
+<path class="glyph" transform="translate(56 722)" d="M4 7l4-4a1.4 1.4 0 0 1 2 2L5 10a2.5 2.5 0 0 1-3.5-3.5L7 1"/>
+<text class="bt" x="74" y="733">Attach file</text>
+<path class="glyph" transform="translate(153 722)" d="M4 3a2 2 0 0 1 4 0v2a2 2 0 0 1-4 0zM2 5a4 4 0 0 0 8 0M6 9v2M4 11h4"/>
+<text class="bt" x="171" y="733">Voice input</text>
+<text class="bt" x="596" y="733">Clear</text>
+<rect class="main" x="645.5" y="714.5" width="59" height="28" rx="6"/>
+<text class="mt" x="674.5" y="733" text-anchor="middle">Send</text>
+<text class="bt" x="56" y="767">Choose voice</text>
+<text class="bt" x="154" y="767">Automatic reading</text>
 </svg>

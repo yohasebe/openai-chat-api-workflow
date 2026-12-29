@@ -47,11 +47,11 @@ class TestCacheCleanup < Minitest::Test
 
   def test_cleanup_keeps_the_conversation_and_its_page
     write_conversation([])
-    %w[webui.html image_history.html pid workflow.log workflow.log.1].each { |f| write(f) }
+    %w[webui.html pid workflow.log workflow.log.1].each { |f| write(f) }
 
     auto_cleanup(max_age_days: 0)
 
-    assert_equal %w[data.json image_history.html pid webui.html workflow.log workflow.log.1], names
+    assert_equal %w[data.json pid webui.html workflow.log workflow.log.1], names
   end
 
   def test_cleanup_keeps_images_the_conversation_still_shows
@@ -115,52 +115,12 @@ class TestCacheCleanup < Minitest::Test
 
   def test_auto_cleanup_keeps_protected_files_however_old
     write_conversation([])
-    %w[webui.html image_history.html pid workflow.log].each { |f| write(f, age_days: 90) }
+    %w[webui.html pid workflow.log].each { |f| write(f, age_days: 90) }
 
     auto_cleanup
 
-    assert_equal %w[data.json image_history.html pid webui.html workflow.log], names
+    assert_equal %w[data.json pid webui.html workflow.log], names
   end
-
-# Generated images are named only by the image history page, not by data.json.
-def write_image_history(names)
-  html = names.map do |n|
-    "<a href='http://127.0.0.1:8787/images/#{n}'><img src='http://127.0.0.1:8787/images/#{n}' " \
-      "data-filepath='#{File.join(CACHE_TEST_DIR, n)}' /></a>"
-  end.join("\n")
-  File.write(File.join(CACHE_TEST_DIR, "image_history.html"), html)
-end
-
-def test_cleanup_keeps_images_on_the_image_history_page
-  write_conversation([])
-  write_image_history(["generated.png"])
-  write("generated.png")
-  write("orphan.png")
-
-  auto_cleanup(max_age_days: 0)
-
-  assert_includes names, "generated.png"
-  refute_includes names, "orphan.png"
-end
-
-def test_auto_cleanup_keeps_old_images_on_the_image_history_page
-  write_conversation([])
-  write_image_history(["generated.png"])
-  write("generated.png", age_days: 30)
-
-  auto_cleanup
-
-  assert_includes names, "generated.png"
-end
-
-def test_images_lose_protection_once_the_history_page_is_gone
-  write_conversation([])
-  write("generated.png")
-
-  auto_cleanup(max_age_days: 0)
-
-  refute_includes names, "generated.png"
-end
 
   Minitest.after_run { FileUtils.rm_rf(CACHE_TEST_DIR) }
 end

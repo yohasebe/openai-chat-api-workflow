@@ -121,7 +121,7 @@ class TestTextEncoding < Minitest::Test
   end
 
   def test_an_image_prompt_from_the_web_ui
-    run_script("E8A9A4D6", "gpt_image gpt-image-2.5-flare auto auto auto auto 10 #{QUESTION}")
+    run_script("E8A9A4D6", "new gpt-image-2.5-flare auto auto auto auto #{QUESTION}")
     assert_includes sent, QUESTION
   end
 

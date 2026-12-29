@@ -4,7 +4,6 @@ require "minitest/autorun"
 require "tmpdir"
 
 require_relative "workflow_dir"
-require_relative "replace_method"
 
 ENV["alfred_workflow_cache"] ||= Dir.mktmpdir
 require File.join(ALFRED_WORKFLOW_DIR, "openai_image_generation")
@@ -44,20 +43,5 @@ class TestImageSource < Minitest::Test
     path = File.join(@dir, "text.png")
     File.write(path, "text")
     assert_raises(RuntimeError) { get_base64(path, 2000) }
-  end
-
-  def test_the_prompt_is_shown_as_text
-    original = method(:send_query)
-    self.class.send(:define_method, :send_query) { |**_| [{ "b64_json" => ["png"].pack("m0") }] }
-    out, = capture_io do
-      replace_method(IO, :popen, ->(*_, &block) { block.call(StringIO.new) }) do
-        generate_image(text: "<img src=x onerror=alert(1)>", apikey: "k", model: nil, max_characters: 1000, image_size: "auto",
-                       debug: false, api_base: "http://127.0.0.1:1", streaming: true)
-      end
-    end
-    assert_includes out, "&lt;img src=x"
-    refute_includes out, "<img src=x"
-  ensure
-    self.class.send(:define_method, :send_query, original)
   end
 end

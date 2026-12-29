@@ -1,5 +1,18 @@
 # Change Log
 
+- 6.5.0:
+  - **Before updating, export your chat and save any images you want to keep.** After updating, close old web UI tabs and type `openai-webui`, which starts a new chat
+  - **Images open in a chat**: an image made on the start screen, or from Alfred with `Stream output` on, is now part of a chat, where you can ask about it, change it and go on talking. This replaces the image page, its `Refine image` button and the image history
+  - **`Edit image` stays in the chat** and changes the attached image, or the latest one in the chat
+  - With `Create images` off, the assistant suggests turning it on when you ask for a picture
+  - **SVG drawings in a reply are shown as pictures.** Click one to enlarge it, or open the source below it. The source is not read aloud
+  - A dot fades in and out while you wait, even with Reduce Motion on, and the elapsed time appears after three seconds
+  - The space between messages in the web UI is even
+  - `System prompt` stays in view, turned off, when you choose `Image` on the start screen
+  - The start screen names the author, with a link to the GitHub profile
+  - Fix: with `Stream output` off, an image made in the web UI did not appear there
+  - Fix: `Edit message` on a page left open could remove the last question from another chat
+  - Fix: an image made from a prompt could be saved when it was incomplete or damaged
 - 6.4.0:
   - **After updating, type `openai-restart-server` once.** It clears the current chat and image history, so export the chat and save the images you want to keep first
   - **New look for the web UI**: answers stand out from questions and controls, one color marks the main button, and the controls are consistent in spacing and wording
