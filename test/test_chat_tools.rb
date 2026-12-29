@@ -250,12 +250,12 @@ class TestChatTools < Minitest::Test
     refute_includes html, "onerror"
   end
 
-  def test_clear_cache_keeps_the_files_of_the_conversation
+  def test_cleanup_keeps_the_files_of_the_conversation
     @api.reply = answer("", images: [PNG])
     ask(create_images: true, upload_image: source("notes.txt", "x"))
     File.write(File.join(TOOLS_TEST_CACHE, "#{SecureRandom.uuid}.txt"), "from an earlier chat")
     kept = [saved["messages"][1]["attachment"]["id"], saved["messages"].last["images"].first]
-    force_cleanup
+    auto_cleanup(max_age_days: 0)
     assert_equal (kept + ["data.json"]).sort, Dir.children(TOOLS_TEST_CACHE).reject { |name| name.start_with?("workflow.log") }.sort
   end
 

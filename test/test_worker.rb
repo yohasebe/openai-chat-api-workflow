@@ -100,14 +100,14 @@ class TestWorker < Minitest::Test
     end
   end
 
-  def test_clear_cache_keeps_what_a_request_is_using
+  def test_cleanup_keeps_what_a_request_is_using
     old = File.join(@cache, "before.png")
     File.write(old, "x")
     File.utime(Time.now - 60, Time.now - 60, old)
     start_worker
     current = File.join(@cache, "during.png")
     File.write(current, "x")
-    ruby("require './cache_cleanup'; force_cleanup")
+    ruby("require './cache_cleanup'; auto_cleanup(max_age_days: 0)")
     refute File.exist?(old)
     assert File.exist?(current)
   end

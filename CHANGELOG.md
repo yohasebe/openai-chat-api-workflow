@@ -1,5 +1,20 @@
 # Change Log
 
+- 6.4.0:
+  - **After updating, type `openai-restart-server` once.** It clears the current chat and image history, so export the chat and save the images you want to keep first
+  - **New look for the web UI**: answers stand out from questions and controls, one color marks the main button, and the controls are consistent in spacing and wording
+  - **Web UI text size** (new setting): `M`, `L` or `XL`. The default is `M`
+  - **Changed: Web search is on by default.** It adds input tokens to every message and a fee per search. To turn it off, clear `Web search` in the settings for new chats, and above the message box in a chat that is open
+  - **Reading the same text aloud again plays the saved audio** when the voice, model and instructions are the same. Audio not played for seven days is removed when the server starts
+  - One button in the web UI starts and stops reading aloud
+  - A part of the speech that does not match the text is made once more before an error is shown
+  - An ⓘ button beside an option explains what it does, in recent browsers
+  - Chat, image and text-to-speech errors about an invalid API key say where to correct it
+  - Removed the `Clear cache` button. Files more than seven days old are removed when the server starts, except those the current chat or image history uses
+  - Fix: a voice chosen while the web UI was running was not used until its server restarted
+  - Fix: Edit image lost the attached image after `Cancel` or a timeout
+  - Fix: an old connection error could appear after `Cancel`
+  - Fix: ⌘/Ctrl+Enter could send a message while Japanese or other text was still being converted
 - 6.3.0:
   - **Answers are formatted while they are written**: headings, lists, tables and code appear in their final form as the text arrives, and the page no longer jumps at the end. Links and `Copy code` can be used once their part of the answer is finished
   - The web UI no longer scrolls back down while you read an earlier part of an answer that is being written

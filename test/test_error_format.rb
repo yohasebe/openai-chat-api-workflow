@@ -2,40 +2,10 @@
 
 require 'minitest/autorun'
 
-# Test the error formatting helpers used by openai_chat_streaming.rb and
-# openai_image_generation.rb. These are duplicated across both files, so we
-# validate the contract here.
+require_relative 'workflow_dir'
+require File.join(ALFRED_WORKFLOW_DIR, 'error_helpers')
 
 class TestErrorFormat < Minitest::Test
-  # Replicate the helpers under test (same implementation as in both .rb files)
-
-  def _html_escape(str)
-    str.to_s.gsub("&", "&amp;").gsub("<", "&lt;").gsub(">", "&gt;").gsub('"', "&quot;").gsub("'", "&#39;")
-  end
-
-  def _extract_request_id(msg)
-    m = msg.to_s.match(/(req_[a-f0-9]+)/i)
-    m ? m[1] : nil
-  end
-
-  def format_error_html(title:, status: nil, code: nil, message: nil, request_id: nil, raw: nil, debug_info: nil)
-    rows = []
-    rows << "<dt>Status</dt><dd>#{_html_escape(status)}</dd>" if status
-    rows << "<dt>Code</dt><dd>#{_html_escape(code)}</dd>" if code
-    rows << "<dt>Message</dt><dd>#{_html_escape(message)}</dd>" if message
-    rows << "<dt>Request ID</dt><dd><code>#{_html_escape(request_id)}</code></dd>" if request_id
-    rows << "<dt>Response</dt><dd><code>#{_html_escape(raw)}</code></dd>" if raw
-
-    details = rows.empty? ? "" : "<dl class='error-details'>#{rows.join}</dl>"
-
-    debug_block = ""
-    if debug_info && !debug_info.empty?
-      debug_block = "<details class='error-debug'><summary>Debug information</summary><pre>#{_html_escape(debug_info)}</pre></details>"
-    end
-
-    "<div class='error-box'><div class='error-title'>❗️ #{_html_escape(title)}</div>#{details}#{debug_block}</div>"
-  end
-
   # --- HTML escape tests ---
 
   def test_html_escape_ampersand
@@ -89,12 +59,23 @@ class TestErrorFormat < Minitest::Test
     assert_nil _extract_request_id(nil)
   end
 
+  # --- Title tests ---
+
+  def test_title_for_an_invalid_key_says_what_to_do
+    assert_equal "Check your API key in Workflow settings", api_error_title("invalid_api_key", "API error")
+  end
+
+  def test_title_for_other_errors_is_kept
+    assert_equal "API error", api_error_title("rate_limit_exceeded", "API error")
+    assert_equal "API error", api_error_title(nil, "API error")
+  end
+
   # --- format_error_html structure tests ---
 
   def test_error_box_basic_structure
     html = format_error_html(title: "Test error")
     assert_includes html, "<div class='error-box'>"
-    assert_includes html, "<div class='error-title'>❗️ Test error</div>"
+    assert_includes html, "<div class='error-title'>Test error</div>"
     assert html.end_with?("</div>")
   end
 

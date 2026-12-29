@@ -10,6 +10,7 @@ require "tmpdir"
 require_relative "workflow_dir"
 require File.join(ALFRED_WORKFLOW_DIR, "web_server")
 require File.join(ALFRED_WORKFLOW_DIR, "chat_attachments")
+require File.join(ALFRED_WORKFLOW_DIR, "speech_synthesis")
 
 # The web UI's server as it ships: the script in info.plist runs with a cache
 # folder of its own, and the tests send it requests.
@@ -87,13 +88,10 @@ class TestWebServer < Minitest::Test
   end
 
   def test_other_pages_cannot_make_it_act
-    kept = cached("tts_1.mp3", "sound")
     ["https://example.com", "http://127.0.0.1:#{PORT + 1}", "null"].each do |origin|
-      assert_equal "403", send_request(Net::HTTP::Post.new("/cleanup"), origin: origin).code
       assert_equal "403", send_request(Net::HTTP::Post.new("/tts"), origin: origin).code
       assert_equal "403", upload("x", "a.txt", origin: origin).code
     end
-    assert File.exist?(kept)
   end
 
   def test_a_foreign_name_for_this_mac_gets_nothing
@@ -155,6 +153,19 @@ class TestWebServer < Minitest::Test
     request = Net::HTTP::Post.new("/tts")
     request.set_form_data("text" => "x" * 21)
     assert_equal "413", send_request(request, origin: own_page).code
+  end
+
+  def test_a_text_read_before_is_not_made_again
+    voice, model, style = SpeechSynthesis.settings.values_at("tts_voice", "tts_model", "tts_instructions")
+    path = SpeechSynthesis.cache_path(CACHE, text: "Read this.", voice: voice, model: model, style: style)
+    File.binwrite(path, "sound")
+    request = Net::HTTP::Post.new("/tts")
+    request.set_form_data("text" => " Read this.\n")
+    reply = JSON.parse(send_request(request, origin: own_page).body)
+    assert_equal "/audio/#{File.basename(path)}", reply["url"]
+    assert_equal "sound", get(reply["url"]).body
+  ensure
+    FileUtils.rm_f(path)
   end
 
   def test_another_program_on_the_port_is_not_taken_for_the_server

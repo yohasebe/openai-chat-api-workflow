@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require 'minitest/autorun'
+require 'fileutils'
 require 'tmpdir'
 require 'json'
 require 'net/http'
@@ -15,6 +16,21 @@ require File.join(ALFRED_WORKFLOW_DIR, "openai_tts")
 class TestSpeechSynthesis < Minitest::Test
   TEXT = "Alfred is a productivity application for macOS."
 
+  # MPEG-2 Layer III, 64 kbit/s at 24 kHz: 192 bytes a frame.
+  def self.frame(content)
+    "\xFF\xF3\x84\xC4".b + content.b.byteslice(0, 188).ljust(188, "\0")
+  end
+  SOUND = frame("sound")
+
+  def setup
+    @dir = Dir.mktmpdir
+    @path = File.join(@dir, "out.mp3")
+  end
+
+  def teardown
+    FileUtils.rm_rf(@dir)
+  end
+
   # Replaces the HTTP request with a canned Chat Completions response.
   def with_response(status, body)
     response = Net::HTTPResponse::CODE_TO_OBJ[status.to_s].new("1.1", status.to_s, "")
@@ -28,7 +44,7 @@ class TestSpeechSynthesis < Minitest::Test
     SpeechSynthesis.singleton_class.send(:private, :post)
   end
 
-  def audio_reply(transcript, data = "fake mp3 bytes", finish: "stop", encoded: nil)
+  def audio_reply(transcript, data = SOUND, finish: "stop", encoded: nil)
     audio = { "data" => encoded || [data].pack("m0"), "transcript" => transcript }
     { "choices" => [{ "finish_reason" => finish, "message" => { "audio" => audio } }] }
   end
@@ -110,46 +126,65 @@ class TestSpeechSynthesis < Minitest::Test
   end
 
   def test_matching_speech_is_written
-    Dir.mktmpdir do |dir|
-      path = File.join(dir, "out.mp3")
-      with_response(200, audio_reply(TEXT, "abc")) do
-        SpeechSynthesis.synthesize(apikey: "k", text: TEXT, path: path)
-      end
-      assert_equal "abc", File.binread(path)
-    end
+    with_response(200, audio_reply(TEXT)) { SpeechSynthesis.synthesize(apikey: "k", text: TEXT, path: @path) }
+    assert_equal SOUND, File.binread(@path)
+    assert_equal [@path], Dir.glob("#{@dir}/*")
   end
 
   def test_mismatched_speech_is_refused_and_not_written
-    Dir.mktmpdir do |dir|
-      path = File.join(dir, "out.mp3")
-      with_response(200, audio_reply("Here is a joke about cats.")) do
-        error = assert_raises(SpeechSynthesis::Error) { SpeechSynthesis.synthesize(apikey: "k", text: TEXT, path: path) }
-        assert_includes error.message, "did not match"
-      end
-      refute File.exist?(path)
+    with_response(200, audio_reply("Here is a joke about cats.")) do
+      error = assert_raises(SpeechSynthesis::Error) { SpeechSynthesis.synthesize(apikey: "k", text: TEXT, path: @path) }
+      assert_includes error.message, "did not match"
+    end
+    refute File.exist?(@path)
+  end
+
+  def test_speech_that_does_not_match_is_made_once_more
+    [["Sure! Here is a joke.", TEXT], ["Sure! Here is a joke."] * 3].each do |transcripts|
+      @text = TEXT
+      asked = 0
+      read = -> { with_reader { |_piece| audio_reply(transcripts[(asked += 1) - 1]) } }
+      transcripts.include?(TEXT) ? assert_equal(SOUND, read.call) : assert_raises(SpeechSynthesis::Error, &read)
+      assert_equal 2, asked
+      FileUtils.rm_f(@path)
     end
   end
 
   def test_api_error_message_is_passed_on
     with_response(400, { "error" => { "message" => "Invalid value: 'voice'." } }) do
-      error = assert_raises(SpeechSynthesis::Error) { SpeechSynthesis.synthesize(apikey: "k", text: TEXT, path: "unused") }
+      error = assert_raises(SpeechSynthesis::Error) { SpeechSynthesis.synthesize(apikey: "k", text: TEXT, path: @path) }
       assert_equal "Invalid value: 'voice'.", error.message
+    end
+  end
+
+  def test_an_invalid_key_is_reported_with_where_to_correct_it
+    with_response(401, { "error" => { "code" => "invalid_api_key", "message" => "Incorrect API key provided: abc." } }) do
+      error = assert_raises(SpeechSynthesis::Error) { SpeechSynthesis.synthesize(apikey: "k", text: TEXT, path: @path) }
+      assert_equal "Check your API key in Workflow settings", error.message
     end
   end
 
   def test_reading_cut_short_by_the_output_limit_is_refused
     with_response(200, audio_reply(TEXT, finish: "length")) do
-      error = assert_raises(SpeechSynthesis::Error) { SpeechSynthesis.synthesize(apikey: "k", text: TEXT, path: "unused") }
+      error = assert_raises(SpeechSynthesis::Error) { SpeechSynthesis.synthesize(apikey: "k", text: TEXT, path: @path) }
       assert_includes error.message, "too long"
     end
   end
 
   def test_empty_or_unreadable_audio_is_refused
+    unfinished = SOUND + SOUND.byteslice(0, 100)
+    no_length = "\xFF\xF3\x04\xC4".b
+    ["not mp3", SOUND.byteslice(0, 100), unfinished, no_length, self.class.frame("....Info")].each do |data|
+      with_response(200, audio_reply(TEXT, data)) do
+        assert_raises(SpeechSynthesis::Error) { SpeechSynthesis.synthesize(apikey: "k", text: TEXT, path: @path) }
+      end
+    end
+    refute File.exist?(@path)
     with_response(200, audio_reply(TEXT, "")) do
-      assert_raises(SpeechSynthesis::Error) { SpeechSynthesis.synthesize(apikey: "k", text: TEXT, path: "unused") }
+      assert_raises(SpeechSynthesis::Error) { SpeechSynthesis.synthesize(apikey: "k", text: TEXT, path: @path) }
     end
     with_response(200, audio_reply(TEXT, encoded: "not base64 !!")) do
-      assert_raises(SpeechSynthesis::Error) { SpeechSynthesis.synthesize(apikey: "k", text: TEXT, path: "unused") }
+      assert_raises(SpeechSynthesis::Error) { SpeechSynthesis.synthesize(apikey: "k", text: TEXT, path: @path) }
     end
   end
 
@@ -162,7 +197,8 @@ class TestSpeechSynthesis < Minitest::Test
       response.instance_variable_set(:@read, true)
       response
     end
-    Dir.mktmpdir { |dir| return SpeechSynthesis.synthesize(apikey: "k", text: @text, path: File.join(dir, "x.mp3")) && File.binread(File.join(dir, "x.mp3")) }
+    SpeechSynthesis.synthesize(apikey: "k", text: @text, path: @path)
+    File.binread(@path)
   ensure
     SpeechSynthesis.define_singleton_method(:post, original)
     SpeechSynthesis.singleton_class.send(:private, :post)
@@ -184,9 +220,9 @@ class TestSpeechSynthesis < Minitest::Test
     @text = NUMBERED
     joined = with_reader do |piece|
       sleep 0.02 if piece.include?("number 1 ")
-      audio_reply(piece, piece)
+      audio_reply(piece, self.class.frame(piece))
     end
-    assert_equal NUMBERED, joined
+    assert_equal SpeechSynthesis.split(NUMBERED).map { |piece| self.class.frame(piece) }.join, joined
   end
 
   def test_one_piece_answered_instead_of_read_is_refused
@@ -212,9 +248,8 @@ class TestSpeechSynthesis < Minitest::Test
     assert_operator asked.size, :<=, SpeechSynthesis::MAX_PARALLEL
   end
 
-  # MPEG-2 Layer III, 64 kbit/s at 24 kHz: 192 bytes a frame.
   def test_joined_speech_has_no_length_of_a_single_piece
-    frame = ->(content) { "\xFF\xF3\x84\xC4".b + content.b.ljust(188, "\0") }
+    frame = self.class.method(:frame)
     tag = "ID3\x04\0\0\0\0\0\x0A".b + "x" * 10
     assert_equal frame["sound"], SpeechSynthesis.mp3_frames(tag + frame["....Info"] + frame["sound"])
     assert_equal frame["sound"], SpeechSynthesis.mp3_frames(frame["sound"])
@@ -224,15 +259,82 @@ class TestSpeechSynthesis < Minitest::Test
   def test_network_failure_becomes_a_plain_message
     original = Net::HTTP.method(:start)
     Net::HTTP.define_singleton_method(:start) { |*_args, **_opts| raise SocketError, "getaddrinfo failed" }
-    error = assert_raises(SpeechSynthesis::Error) { SpeechSynthesis.synthesize(apikey: "k", text: TEXT, path: "unused") }
+    error = assert_raises(SpeechSynthesis::Error) { SpeechSynthesis.synthesize(apikey: "k", text: TEXT, path: @path) }
     assert_equal "Could not reach OpenAI.", error.message
   ensure
     Net::HTTP.define_singleton_method(:start, original)
   end
 
   def test_empty_text_is_refused_before_any_request
-    assert_raises(SpeechSynthesis::Error) { SpeechSynthesis.synthesize(apikey: "k", text: "  ", path: "unused") }
-    assert_raises(SpeechSynthesis::Error) { SpeechSynthesis.synthesize(apikey: "k", text: "😀 ✨", path: "unused") }
+    assert_raises(SpeechSynthesis::Error) { SpeechSynthesis.synthesize(apikey: "k", text: "  ", path: @path) }
+    assert_raises(SpeechSynthesis::Error) { SpeechSynthesis.synthesize(apikey: "k", text: "😀 ✨", path: @path) }
+  end
+
+  def test_the_same_speech_asked_for_twice_is_made_once
+    @text = TEXT
+    asked = Queue.new
+    with_reader do |piece|
+      asked << piece
+      if asked.size == 1
+        @second = Thread.new { SpeechSynthesis.synthesize(apikey: "k", text: TEXT, path: @path) }
+        sleep 0.1
+      end
+      audio_reply(piece)
+    end
+    @second.join
+    assert_equal 1, asked.size
+    assert_equal SOUND, File.binread(@path)
+  end
+
+  def test_a_tag_after_the_speech_is_accepted
+    data = SOUND + "TAG".b + "x" * 125
+    with_response(200, audio_reply(TEXT, data)) { SpeechSynthesis.synthesize(apikey: "k", text: TEXT, path: @path) }
+    assert_equal data, File.binread(@path)
+  end
+
+  def test_speech_that_failed_can_be_asked_for_again
+    with_response(500, { "error" => { "message" => "Try again." } }) do
+      assert_raises(SpeechSynthesis::Error) { SpeechSynthesis.synthesize(apikey: "k", text: TEXT, path: @path) }
+    end
+    with_response(200, audio_reply(TEXT)) { SpeechSynthesis.synthesize(apikey: "k", text: TEXT, path: @path) }
+    assert_equal SOUND, File.binread(@path)
+  end
+
+  def test_using_speech_keeps_it_from_the_cleanup
+    refute SpeechSynthesis.cached?(@path)
+    refute File.exist?(@path)
+    File.binwrite(@path, SOUND)
+    File.utime(Time.at(0), Time.at(0), @path)
+    assert SpeechSynthesis.cached?(@path)
+    assert_operator File.mtime(@path), :>, Time.now - 60
+  end
+
+  def test_speech_is_kept_apart_by_what_shapes_it
+    base = { text: TEXT, voice: "alloy", model: nil, style: nil }
+    paths = [base, base.merge(text: "#{TEXT}!"), base.merge(voice: "nova"), base.merge(style: "Slowly")].map do |options|
+      SpeechSynthesis.cache_path("/cache", **options)
+    end
+    assert_equal 4, paths.uniq.length
+    assert_equal paths.first, SpeechSynthesis.cache_path("/cache", text: TEXT)
+  end
+
+  def test_settings_changed_since_the_server_started_are_used
+    Dir.mktmpdir do |dir|
+      prefs = File.join(dir, "prefs.plist")
+      File.write(prefs, <<~PLIST)
+        <?xml version="1.0" encoding="UTF-8"?>
+        <plist version="1.0"><dict><key>tts_voice</key><string>nova</string><key>tts_instructions</key><string>ゆっくり</string></dict></plist>
+      PLIST
+      assert_equal ["nova", "ゆっくり", ""], SpeechSynthesis.settings(prefs).values_at("tts_voice", "tts_instructions", "tts_speed")
+    end
+  end
+
+  def test_settings_come_from_the_environment_when_there_is_no_file
+    code = 'require "./utf8"; require "./speech_synthesis"; s = SpeechSynthesis.settings("absent.plist"); ' \
+           'print SpeechSynthesis.request_body(text: "x", style: s["tts_instructions"]).to_json'
+    env = { "LC_ALL" => "C", "LANG" => nil, "tts_instructions" => "ゆっくり" }
+    out = IO.popen(env, ["/usr/bin/ruby", "-e", code], chdir: ALFRED_WORKFLOW_DIR, external_encoding: "UTF-8", &:read)
+    assert_includes out, "ゆっくり"
   end
 
   def test_tts_speak_is_defined

@@ -110,7 +110,7 @@ class TestBuildHistoryHtml < Minitest::Test
     })
 
     result = build_history_html(json_path)
-    assert_includes result[:html], "model: gpt-5.4"
+    assert_includes result[:html], "Model: gpt-5.4"
     assert_includes result[:html], "temperature: 0.7"
     refute_includes result[:html], "<li>messages:"
   end

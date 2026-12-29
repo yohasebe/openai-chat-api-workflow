@@ -4,7 +4,7 @@
 
 🎩 An [Alfred](https://www.alfredapp.com/) workflow for using OpenAI's models. Ask a question in Alfred, or send text selected in another app, and continue the conversation in your browser. It also works with files, images and speech.
 
-Download [**OpenAI Chat API Workflow**](https://github.com/yohasebe/openai-chat-api-workflow/raw/main/openai-chat-api.alfredworkflow) (version `6.3.0`) · [Change log](./CHANGELOG.md)
+Download [**OpenAI Chat API Workflow**](https://github.com/yohasebe/openai-chat-api-workflow/raw/main/openai-chat-api.alfredworkflow) (version `6.4.0`) · [Change log](./CHANGELOG.md)
 
 <img src="./docs/img/OpenAI-Alfred-Workflow.png" width="600" alt="Alfred showing the workflow's actions" />
 
@@ -47,9 +47,9 @@ The web UI runs on your Mac and opens in your browser. Type `openai-webui` or us
 
 <img src="./docs/img/web-ui.svg" width="700" alt="The web UI start screen">
 
-Choose `Chat` for a conversation or `Image` to make an image. In a chat, two switches above the message box can be changed before each message:
+Choose `Chat` for a conversation or `Image` to make an image. In a chat, two switches above the message box can be changed before each message. Press the ⓘ beside an option to read what it does (in recent browsers).
 
-- `Web search` lets the model search the web and link to its sources
+- `Web search` lets the model search the web and link to its sources. It is on by default
 - `Create images` lets it draw or edit images in its replies
 
 Both cost extra (see [Settings](#settings)). Press `Send` or ⌘/Ctrl+Enter to send. `Cancel` stops waiting for a reply, but OpenAI may still finish it and charge for it.
@@ -123,7 +123,7 @@ You can also start from Finder with the `OpenAI Image Edit` universal action, or
 
 **Speaking a prompt**
 
-Press `Voice input` in the web UI and speak. Recording stops after five seconds of silence, or when you press `Stop recording`. The text appears in the message box, where you can check it before sending. To keep the audio, press `Save recording` within 10 seconds. If you also want to attach a file, record first: voice input clears the attachment.
+Press `Voice input` in the web UI and speak. Recording stops after five seconds of silence, or when you press `Stop recording`. The text appears in the message box, where you can check it before sending. To keep the audio, press `Save recording` within 10 seconds. If you also want to attach a file, record first: voice input removes an attached file.
 
 You can also record in Terminal with the keyword `openai-speech`. This needs [SoX](https://formulae.brew.sh/formula/sox).
 
@@ -135,11 +135,11 @@ Turn on `Audio to English` in the settings to get an English translation instead
 
 **Having text read aloud**
 
-- In the web UI, press `Read reply aloud`, or turn on `Automatic reading` to hear every reply
+- In the web UI, press `Read reply aloud`, or turn on `Automatic reading` to hear every reply. While it reads, the same button stops it
 - Select text in any app and use the `OpenAI Text-to-Speech` universal action
 - Type `openai-tts` and the text
 
-Choose a voice with `openai-set-voice`. The workflow checks the speech against the text, and does not play it if they differ too much.
+Choose a voice with `openai-set-voice`. The workflow checks the speech against the text. A part that differs too much is made once more, and the speech is not played if it still does not match. The audio is kept for a while, so reading the same text again with the same voice, model and instructions needs no new request. If you stop before the audio is ready, it may still be made and charged for.
 
 ## Settings
 
@@ -168,7 +168,7 @@ security add-generic-password -s openai-api -a openai -w
 - **Memory span** *: how many recent messages are sent with each question, counting the new one (default: `20`). More messages cost more. The start screen's value applies to the first question only
 - **System content** *: instructions for the model, called `System prompt` on the start screen
 - **Add emoji to response** *: on by default
-- **Web search** *: off by default. It adds input tokens to every message, even when no search is made, and each search has a fee
+- **Web search** *: on by default. This setting applies to new chats; in a chat that is open, use the switch above the message box. It adds input tokens to every message, even when no search is made, and each search has a fee
 - **Create images in chat** *: off by default. Each image is billed. For questions from Alfred, `Stream output` must be on
 - **Max characters**: the longest prompt accepted (default: `100000`)
 - **Timeout (sec)**: how long to wait for an answer when `Stream output` is off (default: `240`)
@@ -190,6 +190,7 @@ security add-generic-password -s openai-api -a openai -w
 
 - **Stream output**: show answers from Alfred in the browser as they are written. When off, they appear in Alfred's Large Type (default: on). Chats in the browser always stream
 - **Web UI mode**: `Light`, `Dark`, or `Auto` to follow macOS (default: `Auto`)
+- **Web UI text size**: `M`, `L` or `XL` (default: `M`)
 - **Hide speech buttons**: hide the voice and reading buttons (default: off)
 - **Save folder**: an existing folder where answers are saved as Markdown files and generated images are copied. It cannot be inside the workflow's folder or its cache
 - **Sound**: play a sound when an answer or an error arrives (default: off)
@@ -203,7 +204,7 @@ security add-generic-password -s openai-api -a openai -w
 - The web UI can be reached only from your Mac. Requests go straight from your Mac to OpenAI, or to the Base URL you set. By default, OpenAI does not train its models on data sent through the API.
 - Files you ask about are uploaded to OpenAI, and the workflow asks for them to be deleted after each reply. If a deletion fails, the file may stay in your OpenAI storage.
 - Questions, answers, image prompts and transcripts are copied to the clipboard, so a clipboard history may keep them too.
-- Files, audio, images and pages are cached on your Mac. Starting a new chat clears the history, but the files may remain. Unused files older than seven days are removed when the server starts, and `Clear cache` removes all unused files right away. Files used in the current chat or image history are kept.
+- Files, audio, images and pages are cached on your Mac. Starting a new chat clears the history, but the files may remain. When the server starts, it removes most files that are more than seven days old. Files used in the current chat or image history are kept, and so is speech you have played within those seven days.
 - To see what you have used, type `openai-usage`.
 
 ## Troubleshooting
@@ -211,7 +212,7 @@ security add-generic-password -s openai-api -a openai -w
 - **A port is in use**: choose another port above 1023 for `Web UI port` or `Streaming port`.
 - **The web UI does not load**: type `openai-restart-server`. This also clears the current chat and image history. If it does not help, switch the `Loopback address`.
 - **No error notifications appear**: allow notifications for Alfred in `System Settings` → `Notifications`.
-- **The server stops after a while**: it stops after two hours without use, even if a tab is open. To change this, set `http_keep_alive` (in seconds) among the workflow's environment variables, under `[x]` in Alfred.
+- **The server stops after a while**: it stops two hours after the last question or page load, even if a tab is open. To change this, set `http_keep_alive` (in seconds) among the workflow's environment variables, under `[x]` in Alfred.
 - **Finding the log**: see `workflow.log` in the workflow's cache folder.
 
 ## Author

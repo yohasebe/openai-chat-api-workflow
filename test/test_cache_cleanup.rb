@@ -45,21 +45,21 @@ class TestCacheCleanup < Minitest::Test
     (Dir.children(CACHE_TEST_DIR) - ["uploads"]).sort
   end
 
-  def test_force_cleanup_keeps_the_conversation_and_its_page
+  def test_cleanup_keeps_the_conversation_and_its_page
     write_conversation([])
     %w[webui.html image_history.html pid workflow.log workflow.log.1].each { |f| write(f) }
 
-    force_cleanup
+    auto_cleanup(max_age_days: 0)
 
     assert_equal %w[data.json image_history.html pid webui.html workflow.log workflow.log.1], names
   end
 
-  def test_force_cleanup_keeps_images_the_conversation_still_shows
+  def test_cleanup_keeps_images_the_conversation_still_shows
     write_conversation(["shown.png"])
     write("shown.png")
     write("orphan.png")
 
-    result = force_cleanup
+    result = auto_cleanup(max_age_days: 0)
 
     assert_includes names, "shown.png"
     refute_includes names, "orphan.png"
@@ -73,22 +73,22 @@ class TestCacheCleanup < Minitest::Test
     write("\u304B\u3099.png")
     write("orphan.png")
 
-    force_cleanup
+    auto_cleanup(max_age_days: 0)
 
     assert_equal 1, Dir.children(CACHE_TEST_DIR).count { |n| n.unicode_normalize(:nfc) == "\u304C.png" }
     refute_includes names, "orphan.png"
   end
 
-  def test_force_cleanup_removes_disposable_files
+  def test_cleanup_removes_disposable_files
     write_conversation([])
     %w[tts_1.mp3 template_abc.html leftover.png].each { |f| write(f) }
     File.write(File.join(uploads_dir, "upload_1.webm"), "x")
 
-    result = force_cleanup
+    result = auto_cleanup(max_age_days: 0)
 
-    assert_equal ["data.json"], names
+    assert_equal ["data.json", "template_abc.html"], names
     assert_empty Dir.children(uploads_dir)
-    assert_equal 4, result[:removed]
+    assert_equal 3, result[:removed]
   end
 
   def test_auto_cleanup_leaves_recent_files_alone
@@ -131,13 +131,13 @@ def write_image_history(names)
   File.write(File.join(CACHE_TEST_DIR, "image_history.html"), html)
 end
 
-def test_force_cleanup_keeps_images_on_the_image_history_page
+def test_cleanup_keeps_images_on_the_image_history_page
   write_conversation([])
   write_image_history(["generated.png"])
   write("generated.png")
   write("orphan.png")
 
-  force_cleanup
+  auto_cleanup(max_age_days: 0)
 
   assert_includes names, "generated.png"
   refute_includes names, "orphan.png"
@@ -157,7 +157,7 @@ def test_images_lose_protection_once_the_history_page_is_gone
   write_conversation([])
   write("generated.png")
 
-  force_cleanup
+  auto_cleanup(max_age_days: 0)
 
   refute_includes names, "generated.png"
 end
