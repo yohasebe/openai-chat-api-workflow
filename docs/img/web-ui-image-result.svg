@@ -14,10 +14,12 @@
 <line class="rule" x1="56" y1="98.5" x2="704" y2="98.5"/>
 <path class="glyph" transform="translate(56 111)" d="M6 2v8M2 6h8"/>
 <text class="bt" x="74" y="122">New chat</text>
+<circle class="info" cx="247.5" cy="117.5" r="6"/>
+<path class="info" d="M247.5 117.0v3.2M247.5 114.5v.2"/>
 <path class="glyph" transform="translate(149 111)" d="M2 1h5l3 3v7H2zM6 9V5M4.3 6.7L6 5l1.7 1.7"/>
 <text class="bt" x="167" y="122">Import chat</text>
-<path class="glyph" transform="translate(252 111)" d="M2 1h5l3 3v7H2zM6 5v4M4.3 7.3L6 9l1.7-1.7"/>
-<text class="bt" x="270" y="122">Export chat</text>
+<path class="glyph" transform="translate(272 111)" d="M2 1h5l3 3v7H2zM6 5v4M4.3 7.3L6 9l1.7-1.7"/>
+<text class="bt" x="290" y="122">Export chat</text>
 <rect class="ucard" x="56.5" y="138.5" width="647" height="92" rx="6"/>
 <text class="who" x="72" y="162">You</text>
 <text class="msg" x="72" y="184">A cozy reading nook beside a rainy window, watercolor</text>
@@ -68,6 +70,8 @@
 <text class="bt" x="564" y="625">Edit image</text>
 <rect class="main" x="645.5" y="606.5" width="59" height="28" rx="6"/>
 <text class="mt" x="674.5" y="625" text-anchor="middle">Send</text>
-<text class="bt" x="56" y="659">Choose voice</text>
-<text class="bt" x="154" y="659">Automatic reading</text>
+<text class="bt" x="56" y="659">Voice: Alloy</text>
+<circle class="info" cx="291.5" cy="654.5" r="6"/>
+<path class="info" d="M291.5 654.0v3.2M291.5 651.5v.2"/>
+<text class="bt" x="145" y="659">Automatic reading: Off</text>
 </svg>

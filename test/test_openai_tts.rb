@@ -329,6 +329,19 @@ class TestSpeechSynthesis < Minitest::Test
     end
   end
 
+  def test_the_web_ui_is_told_the_voice_and_automatic_reading
+    Dir.mktmpdir do |dir|
+      prefs = File.join(dir, "prefs.plist")
+      { "<key>tts_voice</key><string>nova</string><key>speak</key><integer>1</integer>" => ["nova", true],
+        "<key>speak</key><true/>" => [ModelConfig::DEFAULT_TTS_VOICE, true],
+        "<key>tts_voice</key><string>unknown</string><key>speak</key><false/>" => [ModelConfig::DEFAULT_TTS_VOICE, false],
+        "<key>apikey</key><string>secret</string>" => [ModelConfig::DEFAULT_TTS_VOICE, false] }.each do |saved, (voice, speak)|
+        File.write(prefs, %(<?xml version="1.0" encoding="UTF-8"?><plist version="1.0"><dict>#{saved}</dict></plist>))
+        assert_equal({ "voice" => voice, "speak" => speak }, SpeechSynthesis.choices(prefs))
+      end
+    end
+  end
+
   def test_settings_come_from_the_environment_when_there_is_no_file
     code = 'require "./utf8"; require "./speech_synthesis"; s = SpeechSynthesis.settings("absent.plist"); ' \
            'print SpeechSynthesis.request_body(text: "x", style: s["tts_instructions"]).to_json'

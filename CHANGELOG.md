@@ -1,5 +1,12 @@
 # Change Log
 
+- 6.6.0:
+  - **After updating, type `openai-restart-server` once.** It clears the current chat, so export the chat and save the images you want to keep first
+  - **The start screen shows the version** and says when there is a newer one, with links to the change log and the download. It looks up the version number on GitHub at most once a day. To turn this off, clear `Check for new versions` (new setting)
+  - More options have an ⓘ button: `System prompt`, `Import chat`, `Automatic reading`, `Image model`, `Quality` and `Background`
+  - The web UI shows the current voice and whether automatic reading is on
+  - `Add emoji` on the start screen is now `Emoji in replies`
+  - The chat history shows the settings and the system prompt in one card, in the style of the messages
 - 6.5.0:
   - **Before updating, export your chat and save any images you want to keep.** After updating, close old web UI tabs and type `openai-webui`, which starts a new chat
   - **Images open in a chat**: an image made on the start screen, or from Alfred with `Stream output` on, is now part of a chat, where you can ask about it, change it and go on talking. This replaces the image page, its `Refine image` button and the image history

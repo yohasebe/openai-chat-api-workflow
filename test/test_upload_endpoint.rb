@@ -64,6 +64,20 @@ class TestWebServer < Minitest::Test
     "http://127.0.0.1:#{PORT}"
   end
 
+  def test_the_speech_settings_are_only_the_two_the_page_shows
+    reply = get("/speech-settings", origin: "https://example.com")
+    assert_equal "200", reply.code
+    assert_nil reply["Access-Control-Allow-Origin"]
+    assert_equal %w[speak voice], JSON.parse(reply.body).keys.sort
+    assert_equal "403", get("/speech-settings", host: "example.com").code
+  end
+
+  def test_the_latest_version_is_told_to_the_page_only
+    cached("latest_version.json", JSON.generate("asked" => Time.now.to_i, "version" => "9.8.7"))
+    assert_equal({ "version" => "9.8.7" }, JSON.parse(get("/latest-version").body))
+    assert_equal "403", get("/latest-version", origin: "https://example.com").code
+  end
+
   def test_an_upload_is_kept_under_a_name_of_its_own
     bytes = (0..255).map(&:chr).join.b
     replies = Array.new(2) { JSON.parse(upload(bytes, "a|b.pdf", origin: own_page).body) }

@@ -4,7 +4,7 @@
 
 🎩 An [Alfred](https://www.alfredapp.com/) workflow for using OpenAI's models. Ask a question in Alfred, or send text selected in another app, and continue the conversation in your browser. It also works with files, images and speech.
 
-Download [**OpenAI Chat API Workflow**](https://github.com/yohasebe/openai-chat-api-workflow/raw/main/openai-chat-api.alfredworkflow) (version `6.5.0`) · [Change log](./CHANGELOG.md)
+Download [**OpenAI Chat API Workflow**](https://github.com/yohasebe/openai-chat-api-workflow/raw/main/openai-chat-api.alfredworkflow) (version `6.6.0`) · [Change log](./CHANGELOG.md)
 
 <img src="./docs/img/OpenAI-Alfred-Workflow.png" width="600" alt="Alfred showing the workflow's actions" />
 
@@ -174,7 +174,7 @@ security add-generic-password -s openai-api -a openai -w
 - **Model** * and **Reasoning effort** *: see [The Web UI](#the-web-ui)
 - **Memory span** *: how many recent messages are sent with each question, counting the new one (default: `20`). More messages cost more. The start screen's value applies to the first question only
 - **System content** *: instructions for the model, called `System prompt` on the start screen
-- **Add emoji to response** *: on by default
+- **Add emoji to response** *: called `Emoji in replies` on the start screen (default: on)
 - **Web search** *: on by default. This setting applies to new chats; in a chat that is open, use the switch above the message box. It adds input tokens to every message, even when no search is made, and each search has a fee
 - **Create images in chat** *: off by default. Each image is billed. For questions from Alfred, `Stream output` must be on
 - **Max characters**: the longest prompt accepted (default: `100000`)
@@ -199,6 +199,7 @@ security add-generic-password -s openai-api -a openai -w
 - **Web UI mode**: `Light`, `Dark`, or `Auto` to follow macOS (default: `Auto`)
 - **Web UI text size**: `M`, `L` or `XL` (default: `M`)
 - **Hide speech buttons**: hide the voice and reading buttons (default: off)
+- **Check for new versions**: the start screen looks up the latest version number on GitHub, at most once a day, and shows a download link when there is a newer one. Nothing is installed for you (default: on)
 - **Save folder**: an existing folder where answers are saved as Markdown files and generated images are copied. It cannot be inside the workflow's folder or its cache
 - **Sound**: play a sound when an answer or an error arrives (default: off)
 - **Debug mode**: add details to error messages (default: off)
@@ -209,6 +210,7 @@ security add-generic-password -s openai-api -a openai -w
 ## Privacy and Data
 
 - The web UI can be reached only from your Mac. Requests go straight from your Mac to OpenAI, or to the Base URL you set. By default, OpenAI does not train its models on data sent through the API.
+- With `Check for new versions` on, the workflow reads a version number from GitHub. GitHub sees your IP address, but no prompts, chats, files or API keys are sent.
 - Files you ask about are uploaded to OpenAI, and the workflow asks for them to be deleted after each reply. If a deletion fails, the file may stay in your OpenAI storage.
 - Questions, answers, image prompts and transcripts are copied to the clipboard, so a clipboard history may keep them too.
 - Files, audio, images and pages are cached on your Mac. Starting a new chat clears the history, but the files may remain. When the server starts, it removes most files that are more than seven days old. Files used in the current chat are kept, and so is speech you have played within those seven days.

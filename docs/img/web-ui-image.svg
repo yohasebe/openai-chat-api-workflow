@@ -16,13 +16,17 @@
 <rect class="on" x="114.5" y="114.5" width="61" height="22" rx="5"/>
 <text class="tt" x="86" y="129.5" text-anchor="middle">Chat</text>
 <text class="tt sel-t" x="144.5" y="129.5" text-anchor="middle">Image</text>
-<path class="glyph" transform="translate(619 119)" d="M2 1h5l3 3v7H2zM6 9V5M4.3 6.7L6 5l1.7 1.7"/>
-<text class="bt" x="637" y="130">Import chat</text>
+<circle class="info" cx="697.5" cy="125.5" r="6"/>
+<path class="info" d="M697.5 125.0v3.2M697.5 122.5v.2"/>
+<path class="glyph" transform="translate(599 119)" d="M2 1h5l3 3v7H2zM6 9V5M4.3 6.7L6 5l1.7 1.7"/>
+<text class="bt" x="617" y="130">Import chat</text>
 <g class="off">
 <path class="glyph" transform="translate(56 154)" d="M4 2l4 4-4 4"/>
 <text class="bt" x="74" y="165">System prompt</text>
 <text class="tool soft" x="176" y="165">Chat only</text>
 </g>
+<circle class="info" cx="244" cy="161" r="6"/>
+<path class="info" d="M244 160.5v3.2M244 158v.2"/>
 <text class="label" x="56" y="198">Image prompt</text>
 <rect class="key" x="156.5" y="185.5" width="20" height="17" rx="4"/>
 <text class="mu" x="166" y="197" text-anchor="middle">⌘</text>
@@ -38,12 +42,16 @@
 <text class="bt" x="531" y="301">Clear</text>
 <rect class="main" x="580.5" y="282.5" width="124" height="28" rx="6"/>
 <text class="mt" x="642.0" y="301" text-anchor="middle">Generate image</text>
-<text class="bt" x="56" y="335">Choose voice</text>
-<text class="bt" x="154" y="335">Automatic reading</text>
-<path class="glyph play" transform="translate(280 324)" d="M3.5 3l5.5 3-5.5 3z"/>
-<text class="bt" x="298" y="335">Read draft aloud</text>
+<text class="bt" x="56" y="335">Voice: Alloy</text>
+<circle class="info" cx="291.5" cy="330.5" r="6"/>
+<path class="info" d="M291.5 330.0v3.2M291.5 327.5v.2"/>
+<text class="bt" x="145" y="335">Automatic reading: Off</text>
+<path class="glyph play" transform="translate(316 324)" d="M3.5 3l5.5 3-5.5 3z"/>
+<text class="bt" x="334" y="335">Read draft aloud</text>
 <line class="rule" x1="56" y1="358.5" x2="704" y2="358.5"/>
 <text class="mu" x="56" y="384">Image model</text>
+<circle class="info" cx="134" cy="380" r="6"/>
+<path class="info" d="M134 379.5v3.2M134 377v.2"/>
 <rect class="field" x="56.5" y="393.5" width="180" height="27" rx="6"/>
 <rect class="bar" x="66" y="403" width="90" height="7" rx="3.5"/>
 <path class="caret" d="M220 405h7l-3.5 4z"/>
@@ -52,6 +60,8 @@
 <rect class="bar" x="66" y="461" width="90" height="7" rx="3.5"/>
 <path class="caret" d="M220 463h7l-3.5 4z"/>
 <text class="mu" x="252" y="442">Quality</text>
+<circle class="info" cx="300" cy="438" r="6"/>
+<path class="info" d="M300 437.5v3.2M300 435v.2"/>
 <rect class="field" x="252.5" y="451.5" width="82" height="27" rx="6"/>
 <rect class="bar" x="262" y="461" width="41" height="7" rx="3.5"/>
 <path class="caret" d="M318 463h7l-3.5 4z"/>
@@ -62,6 +72,8 @@
 <rect class="bar" x="360" y="461" width="66" height="7" rx="3.5"/>
 <path class="caret" d="M466 463h7l-3.5 4z"/>
 <text class="mu" x="498" y="442">Background</text>
+<circle class="info" cx="571" cy="438" r="6"/>
+<path class="info" d="M571 437.5v3.2M571 435v.2"/>
 <rect class="field" x="498.5" y="451.5" width="104" height="27" rx="6"/>
 <rect class="bar" x="508" y="461" width="52" height="7" rx="3.5"/>
 <path class="caret" d="M586 463h7l-3.5 4z"/>
@@ -69,7 +81,7 @@
 <path class="glyph" transform="translate(56 508)" d="M1 3h10M1 9h10M4 1v4M8 7v4"/>
 <text class="bt" x="74" y="519">Workflow settings</text>
 <text class="bt" x="199" y="519">README</text>
-<text class="link" x="270" y="519">Download latest version</text>
+<text class="link" x="270" y="519">Version 6.6.0 (latest)</text>
 <text class="link" x="704" y="519" text-anchor="end">Yoichiro Hasebe</text>
 <path class="mark" transform="translate(590 509) scale(.75)" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
 </svg>
